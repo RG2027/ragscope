@@ -4,7 +4,18 @@ Open-source framework to evaluate, benchmark and trace RAG pipelines, so every p
 
 ragscope asks your RAG pipeline a fixed set of questions, scores the answers with RAGAS, saves the reason for every score, and fails your CI when quality drops.
 
-> **Status: early development (v0.1).** What works today: the four RAGAS metrics with reasons, your own LLM-as-judge rubrics, a diagnosis that says why a score is low and tests what to change, synthetic test sets, HTML and Markdown reports, the CI gate, benchmarks for chunking, embeddings, search and re-ranking, local traces, optional LangSmith tracing, a small HTTP service, and any OpenAI-compatible provider. Still missing: results from a real run.
+![Video: "ragscope run" answers and scores 12 questions, then the HTML report shows why one answer got a low score](docs/media/quickstart.gif)
+
+| I want to | Go to |
+|---|---|
+| Try it now, without an API key | [Quick start](#quick-start) |
+| Understand how a score is made | [How it works](#how-it-works) |
+| Test my own RAG | [Evaluate your own pipeline](#evaluate-your-own-pipeline) |
+| Know why an answer is bad, and what to change | [Find out why a score is low](#find-out-why-a-score-is-low) |
+| Compare chunk sizes, search methods or models | [Benchmark](#benchmark-chunking-search-and-re-ranking) |
+| Stop bad changes in a pull request | [Fail CI](#fail-ci-when-quality-drops) |
+
+> **Status: early development (v0.1).** What works today: the four RAGAS metrics with reasons, your own LLM-as-judge rubrics, a diagnosis that says why a score is low and tests what to change, synthetic test sets, HTML and Markdown reports, the CI gate, benchmarks for chunking, embeddings, search and re-ranking, local traces, optional LangSmith tracing, a small HTTP service, and any OpenAI-compatible provider. Still missing: published results from real models.
 
 ## Quick start
 
@@ -19,7 +30,26 @@ pip install -e .
 ragscope run examples/quickstart/config.yaml
 ```
 
-This asks 12 questions about five sample documents and writes a folder in `examples/quickstart/runs/`:
+This asks 12 questions about five sample documents, scores every answer and prints:
+
+```text
+Run                20261225-193333-quickstart
+Dataset            larkspur-coffee 1.0.0
+Questions          12 ok, 0 failed
+Latency            p50 0.6 ms, p95 1.3 ms
+Tokens             4,472 in, 163 out
+Cost               $0.0000
+Judge cost         $0.0000
+faithfulness       1.000  (12 scored, 0 failed)
+answer_relevancy   0.427  (12 scored, 0 failed)
+context_precision  0.944  (12 scored, 0 failed)
+context_recall     0.875  (12 scored, 0 failed)
+correctness        0.542  (12 scored, 0 failed)
+```
+
+**Fake models only match words. Their scores show that the setup works, not how good a pipeline is.** This is true for every video and every output on this page.
+
+The last lines name a new folder in `examples/quickstart/runs/`. Open its `report.html` in your browser:
 
 | File | Content |
 |---|---|
@@ -27,9 +57,38 @@ This asks 12 questions about five sample documents and writes a folder in `examp
 | `run.json` | Answers, contexts, scores and settings |
 | `trace.json` | Latency, tokens and cost of every step |
 
-Fake models only match words. Their scores show that the setup works, not how good a pipeline is.
+> Install ragscope from this repository, as shown above. The package with the name `ragscope` on PyPI is a different project.
 
 ## How it works
+
+Here is one question of the quick start on its way through ragscope.
+
+**1. You write a question and the right answer.** This is one line in [golden.jsonl](examples/quickstart/golden.jsonl):
+
+```json
+{"id": "brew-storage", "question": "Should I store coffee beans in the fridge?", "reference": "No. Keep beans in their original closed bag in a dark and dry place, not in the fridge.", "sources": ["brewing.md"]}
+```
+
+**2. ragscope asks your RAG pipeline.** It gets back the answer and the contexts, which are the pieces of text that the search found:
+
+```text
+answer    Leave it in the fridge for 16 hours, then filter it.
+contexts  4 pieces. The first one is about cold brew and about storing beans.
+```
+
+**3. A judge model checks the answer and says why.** The checks become scores from 0 to 1, saved in `run.json`:
+
+```text
+faithfulness    1.00  1 of 1 statements in the answer are supported by the contexts.
+context_recall  0.50  1 of 2 statements in the reference are covered by the contexts.
+correctness     0.00  Level 0: Wrong, or it misses the point.
+```
+
+**4. You see what is wrong.** The sentence is really in the documents, so `faithfulness` is perfect. But it is about cold brew, not about beans, so `correctness` is 0. One score alone would have missed this.
+
+**5. You change something and run it again.** Then you compare both runs and know if the change helped.
+
+The whole picture:
 
 ```mermaid
 flowchart TD
@@ -68,45 +127,100 @@ There are no benchmark results here yet. Numbers will be added only from a real 
 
 ## Evaluate your own pipeline
 
-Write one function: question in, answer and retrieved contexts out.
+Your RAG can use any framework. ragscope needs one function: question in, answer and contexts out. Try it with this small example, which runs as it is. It needs no key.
+
+![Video: run your own pipeline, save a baseline, change one line, and the gate fails because context_recall dropped](docs/media/own-pipeline.gif)
+
+**1. Put these three files into an empty folder.** Keep using the terminal from the quick start, so your computer finds the `ragscope` command.
+
+`my_pipeline.py` is your RAG. Later, replace the inside of `answer` with a call to your own search and model:
 
 ```python
 from ragscope import RAGResult
 
+NOTES = [
+    "Standard delivery costs 4.50 EUR and takes 3 to 5 working days.",
+    "Standard delivery is free for orders above 40 EUR.",
+    "You can return a machine within 14 days.",
+    "A returned machine must be clean and in its box.",
+]
+TOP_K = 2
+
+
+def search(question: str) -> list[str]:
+    words = set(question.lower().strip("?").split())
+    return sorted(NOTES, key=lambda note: -len(words & set(note.lower().split())))[:TOP_K]
+
 
 def answer(question: str) -> RAGResult:
-    contexts = my_search(question)
-    return RAGResult(answer=my_llm(question, contexts), contexts=contexts)
+    contexts = search(question)
+    return RAGResult(answer=" ".join(contexts), contexts=contexts)
 ```
 
-Point a config to it. Paths are relative to the config file.
+`golden.jsonl` has your questions and the right answers, one per line:
+
+```json
+{"id": "q1", "question": "What does standard delivery cost?", "reference": "Standard delivery costs 4.50 EUR. It is free for orders above 40 EUR."}
+{"id": "q2", "question": "How can I return a machine?", "reference": "You can return a machine within 14 days. It must be clean and in its box."}
+```
+
+`config.yaml` connects them. Paths are relative to this file:
 
 ```yaml
-name: my-pipeline
+name: my-rag
 dataset: golden.jsonl
 pipeline:
   target: my_pipeline.py:answer
-metrics: [faithfulness, answer_relevancy, context_precision, context_recall]
+metrics: [faithfulness, context_recall]
 judge:
-  llm: {provider: openai, model: your-judge-model}
-  embedding: {provider: openai, model: your-embedding-model}
+  llm: {provider: fake}
+  embedding: {provider: fake}
+gate:
+  baseline: baseline.json
+  max_drop: 0.05
 ```
 
-The dataset has one question per line. The first line is optional and holds the version.
+**2. Run it and save the scores** as the baseline for later runs:
 
-```json
-{"dataset": "my-questions", "version": "1.0.0"}
-{"id": "q1", "question": "When is delivery free?", "reference": "For orders above 40 EUR."}
+```bash
+ragscope run config.yaml
+ragscope baseline config.yaml
 ```
+
+**3. Change something.** Set `TOP_K = 1` in `my_pipeline.py`, so the model gets less text. Then run it again and ask the gate:
+
+```bash
+ragscope run config.yaml
+ragscope gate config.yaml
+```
+
+```text
+PASS  faithfulness 1.000, baseline 1.000 (+0.000, allowed drop 0.050)
+FAIL  context_recall 0.500, baseline 1.000 (-0.500, allowed drop 0.050)
+Note: this run used fake models, so the result says nothing about quality.
+Gate failed, problems: 1
+```
+
+With only one piece of text, half of the needed facts are missing. ragscope noticed it before your users did.
+
+**4. Use a real judge** when you test your real pipeline. Your provider charges for its calls. Write your key into a file named `.env`, as `OPENAI_API_KEY=your-key`, and change the `judge` section:
+
+```yaml
+judge:
+  llm: {provider: openai, base_url: https://openrouter.ai/api/v1, model: anthropic/claude-sonnet-5.6}
+  embedding: {provider: openai, base_url: https://openrouter.ai/api/v1, model: openai/text-embedding-3-small}
+```
+
+To give your questions a name and a version, add this as the first line of `golden.jsonl`: `{"dataset": "my-questions", "version": "1.0.0"}`
 
 ## Metrics
 
-| Metric | Question it answers |
-|---|---|
-| `faithfulness` | Do the contexts support what the answer says? |
-| `answer_relevancy` | Does the answer address the question? |
-| `context_precision` | Do the useful contexts come first? |
-| `context_recall` | Do the contexts contain everything the reference answer needs? |
+| Metric | Question it answers | A low score often means |
+|---|---|---|
+| `faithfulness` | Do the contexts support what the answer says? | The model makes things up |
+| `answer_relevancy` | Does the answer address the question? | The answer is off-topic or evasive |
+| `context_precision` | Do the useful contexts come first? | The search ranks useless text too high |
+| `context_recall` | Do the contexts contain everything the reference answer needs? | The search misses needed text |
 
 All scores go from 0 to 1, and higher is better. ragscope turns off the usage reporting of RAGAS. Set `RAGAS_DO_NOT_TRACK=false` to turn it on.
 
@@ -128,12 +242,31 @@ The lowest level counts as 0 and the highest as 1, so rubrics appear next to the
 
 ## Find out why a score is low
 
+![Video: "ragscope diagnose" names the cause of every weak question, then lists changes to try, then the report shows the same](docs/media/diagnose.gif)
+
 ```bash
-ragscope diagnose runs/<run>
 ragscope diagnose examples/faults/library/run   # an example with planted faults, needs no key
+ragscope diagnose runs/<run>                    # your own run
 ```
 
-This reads a saved run and gives every weak question one main cause. It is free, because it follows the needed text through your documents, the chunks and the search results on your computer, and calls no paid model.
+For every weak question you see the cause and the proof. This is one of the 24 in the example:
+
+```text
+q09  Is there a place in the library where I can work with my laptop when it has to be really quiet?
+  Cause  Ranked too low (sure)
+  Why    The right chunk is at rank 7, but the model gets only the first 3.
+```
+
+Then you see what to try:
+
+```text
+Ranked too low (q07, q08, q09, q10)
+  1. top_k 3 -> 9
+     Why    The right chunk is at rank 9 or better. More text for the model also costs more.
+     Check  The search gets better for 2 of 4 (q07, q09) and worse for none. The needed text reaches the model in 19 of 26 questions instead of 14.
+```
+
+The command reads a saved run and gives every weak question one main cause. It is free, because it follows the needed text through your documents, the chunks and the search results on your computer, and calls no paid model.
 
 | Cause | What happened |
 |---|---|
@@ -202,6 +335,8 @@ ragscope gate config.yaml       # exit code 0: passed, 1: failed, 2: could not b
 The gate also fails when questions were not answered or not scored, or when the questions, the judge or a rubric changed since the baseline. For GitHub Actions, copy [examples/github-actions/rag-gate.yml](examples/github-actions/rag-gate.yml).
 
 ## Benchmark chunking, search and re-ranking
+
+![Video: "ragscope benchmark" runs six variants, then the comparison report shows all scores side by side](docs/media/benchmark.gif)
 
 List the variants in one config. Each variant replaces only the settings it names:
 
