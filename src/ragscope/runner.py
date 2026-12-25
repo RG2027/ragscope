@@ -73,6 +73,7 @@ class RunRecord(BaseModel):
     ragscope_version: str
     uses_fake_models: bool
     dataset: DatasetInfo
+    documents_sha256: str | None = None  # None for the user's own pipeline
     config: dict[str, Any]  # a plain copy, so old runs stay readable when the config format changes
     judge: str | None = None
     scores: dict[str, MetricSummary] = {}
@@ -113,6 +114,7 @@ def run(config: Config, folder: Path | None = None) -> tuple[RunRecord, Path]:
         ragscope_version=ragscope.__version__,
         uses_fake_models=config.uses_fake_models,
         dataset=_dataset_info(dataset),
+        documents_sha256=getattr(pipeline, "documents_sha256", None),
         config=config.model_dump(mode="json"),
         judge=judge_name(config.judge) if metrics else None,
         scores={name: _summary([i.scores[name] for i in items if i.scores]) for name in metrics},

@@ -1,0 +1,3423 @@
+{
+  "id": "set/run",
+  "created_at": "2026-12-25T18:18:22.946574Z",
+  "ragscope_version": "0.1.0.dev0",
+  "uses_fake_models": true,
+  "dataset": {
+    "name": "quillhaven",
+    "version": "1.0.0",
+    "sha256": "4dee5cbfa6005658325bea2bd22abf93d332ced31afbcc1d677675644c1aa51f",
+    "questions": 32
+  },
+  "documents_sha256": "cbe35c8c41410ee225d3d5a921f5380520954d32d10277dae68780c076233736",
+  "config": {
+    "name": "heldout",
+    "dataset": "golden.jsonl",
+    "output_dir": "runs",
+    "llm": {
+      "provider": "fake",
+      "model": "fake",
+      "base_url": null,
+      "api_key_env": "OPENAI_API_KEY",
+      "temperature": null,
+      "price": null
+    },
+    "embedding": {
+      "provider": "local",
+      "model": "BAAI/bge-small-en-v1.5",
+      "base_url": null,
+      "api_key_env": "OPENAI_API_KEY",
+      "temperature": null,
+      "price": null
+    },
+    "pipeline": {
+      "target": null,
+      "documents": "docs",
+      "chunker": {
+        "name": "markdown",
+        "chunk_size": 2400,
+        "chunk_overlap": 0
+      },
+      "retriever": {
+        "name": "vector"
+      },
+      "top_k": 4,
+      "reranker": null,
+      "candidates": 20,
+      "prompt": "Answer the question using only the context below. If the context does not contain the answer, say that you do not know.\n\nContext:\n{context}\n\nQuestion: {question}"
+    },
+    "metrics": [
+      {
+        "name": "faithfulness"
+      },
+      {
+        "name": "answer_relevancy"
+      },
+      {
+        "name": "context_precision"
+      },
+      {
+        "name": "context_recall"
+      }
+    ],
+    "rubrics": {
+      "correctness": {
+        "question": "Does the answer say the same as the reference?",
+        "levels": {
+          "0": "Wrong, or it misses the point.",
+          "1": "Partly right, or an important detail is missing.",
+          "2": "Everything important is right, and nothing contradicts the reference."
+        },
+        "inputs": [
+          "question",
+          "answer",
+          "reference"
+        ]
+      }
+    },
+    "judge": {
+      "llm": {
+        "provider": "fake",
+        "model": "fake",
+        "base_url": null,
+        "api_key_env": "OPENAI_API_KEY",
+        "temperature": null,
+        "price": null
+      },
+      "embedding": {
+        "provider": "local",
+        "model": "BAAI/bge-small-en-v1.5",
+        "base_url": null,
+        "api_key_env": "OPENAI_API_KEY",
+        "temperature": null,
+        "price": null
+      },
+      "max_parallel": 4
+    },
+    "gate": null,
+    "benchmark": null,
+    "generate": null
+  },
+  "judge": "verdicts written by hand",
+  "scores": {
+    "faithfulness": {
+      "mean": 0.7967,
+      "scored": 30,
+      "failed": 0
+    },
+    "context_precision": {
+      "mean": 0.5887,
+      "scored": 31,
+      "failed": 0
+    },
+    "context_recall": {
+      "mean": 0.5806,
+      "scored": 31,
+      "failed": 0
+    },
+    "answer_relevancy": {
+      "mean": 0.599,
+      "scored": 31,
+      "failed": 0
+    },
+    "correctness": {
+      "mean": 0.371,
+      "scored": 31,
+      "failed": 0
+    }
+  },
+  "totals": {
+    "questions": 32,
+    "failed": 1,
+    "latency_p50_ms": 6.26,
+    "latency_p95_ms": 7.813,
+    "input_tokens": 17639,
+    "output_tokens": 461,
+    "cost_usd": 0.0
+  },
+  "scoring": null,
+  "langsmith": null,
+  "items": [
+    {
+      "id": "q01",
+      "question": "What happens to my umbrella if I forget it in Birch?",
+      "reference": "It is kept at the front desk for six weeks and then goes to a charity shop.",
+      "answer": "I do not know. The context does not say what happens to things that are left in a room.",
+      "contexts": [
+        "The Damage Waiver > Rules of the waiver in full\n- the instrument was left in an unattended vehicle, locked or not\n- it was used outdoors in rain or at a temperature below 5 degrees\n- it was checked in as hold luggage on an aircraft\n- it was lent to somebody who is not on the hire slip\n- it was altered, varnished, engraved or fitted with a pickup  \nCases that are not on the list are decided by the workshop as described above.",
+        "Frequently Asked Questions > Is the building accessible?\nTannery Yard has a ramp and a lift; Alder, Birch and Hazel are on the ground floor and Rowan on the first. The annex in Kettle Lane has two steps, and staff bring the counter to you if you ring the bell.",
+        "Practice Rooms > House rules\nLeave the room as you found it. Only water in closed bottles is allowed. Keep the windows shut while you play, because the neighbours in Tannery Yard have young children. Grand piano lids are opened by staff only. Food, smoking and animals are not allowed, with the exception of assistance dogs.",
+        "Looking After Your Instrument > Digital pianos\nDust the keys with a dry cloth. Use only the power supply that came with the instrument. Switch off at the plug during a thunderstorm. A key that clicks or sticks is a repair and not something to open at home."
+      ],
+      "error": null,
+      "latency_ms": 7.756,
+      "input_tokens": 280,
+      "output_tokens": 20,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The context does not say what happens to things that are left in a room.",
+              "reason": "None of the four contexts has a rule for lost things."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "Cases from the damage waiver."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Says that Birch is on the ground floor, which does not help."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "House rules, nothing about lost things."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Care of digital pianos."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The umbrella is kept at the front desk for six weeks.",
+              "reason": "Not in the contexts."
+            },
+            {
+              "passed": false,
+              "subject": "After that it goes to a charity shop.",
+              "reason": "Not in the contexts."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is that it is not known.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is that it is not known.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer does not contain the rule for lost property.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer does not contain the rule for lost property."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q02",
+      "question": "Can I get my clarinet repaired faster if I pay extra?",
+      "reference": "Yes. For an extra 40% of the labour cost the job moves to the front of the queue. This express service is possible for repads.",
+      "answer": "The context does not mention a faster service. A clarinet repad normally takes 3 weeks. If the repair takes longer than two weeks, members can borrow a simple instrument for £5 a week.",
+      "contexts": [
+        "Repair Workshop: Customer Information > Loan instruments during a repair\nIf a repair takes longer than two weeks, members can borrow a simple instrument of the same kind for £5 a week. Non-members leave a card authorisation of £100. Loan instruments are not available for pianos, harpsichords or left-handed instruments.",
+        "Repair Workshop: Customer Information > Prices for common jobs\n| Job | Members | Non-members |\n|---|---|---|\n| Violin set-up | £38 | £46 |\n| Cello set-up | £62 | £75 |\n| Violin bow rehair | £34 | £41 |\n| Cello or bass bow rehair | £39 | £47 |\n| Clarinet repad | £135 | £160 |\n| Trumpet service and clean | £48 | £58 |\n| Piano tuning at home | £68 | £82 |",
+        "Repair Workshop: Customer Information > How long a repair takes\n| Job | Usual time |\n|---|---|\n| New strings, small adjustments | while you wait |\n| Bow rehair | 6 working days |\n| Clarinet or flute repad | 3 weeks |\n| Brass dent removal | 2 weeks |\n| Crack repair on a violin or cello | 5 weeks |\n| Full piano restoration | 5 to 8 months |",
+        "Hire Agreement: Terms for Members > Returning an instrument late\nWhen the hire has ended, you have a grace period of four days. After that we charge £3 for every day, up to a limit of £75 per instrument. If an instrument is still missing after 35 days, we treat it as lost and invoice the replacement value."
+      ],
+      "error": null,
+      "latency_ms": 7.039,
+      "input_tokens": 258,
+      "output_tokens": 22,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "3 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The context does not mention a faster service.",
+              "reason": "None of the four contexts describes one."
+            },
+            {
+              "passed": true,
+              "subject": "A clarinet repad normally takes 3 weeks.",
+              "reason": "Listed in context 3."
+            },
+            {
+              "passed": true,
+              "subject": "Members can borrow a simple instrument for £5 a week if the repair takes longer than two weeks.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "Loan instruments, nothing about faster repairs."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Prices of jobs without a surcharge for speed."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Normal repair times only."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Late return of hired instruments."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "For an extra 40% of the labour cost the job moves to the front of the queue.",
+              "reason": "No context mentions a surcharge of 40%."
+            },
+            {
+              "passed": false,
+              "subject": "The express service is possible for repads.",
+              "reason": "An express service is not mentioned."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.52,
+          "reason": "Talks about the time and a loan instrument, but leaves the question about paying for speed open.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Talks about the time and a loan instrument, but leaves the question about paying for speed open.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The reference says yes, for 40% extra. The answer does not find this.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The reference says yes, for 40% extra. The answer does not find this."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "question": "Why must oily rags go into the bin with the lid?",
+      "reference": "Because rags with oil or varnish can catch fire on their own.",
+      "answer": "Rags with oil or varnish can catch fire on their own, so they go into the lidded metal bin, which is emptied every evening. The fire regulations require such a bin in every workshop, and our insurance only pays if it is used. A few years ago a rag started a fire in the annex.",
+      "contexts": [
+        "Workshop Safety Rules > Solvents and varnish\nSpirit varnish, acetone and lacquer thinner stay in the yellow steel cabinet. Take out only what you need for the day, at most half a litre. Rags with oil or varnish go into the lidded metal bin, which is emptied every evening because rags can catch fire on their own.",
+        "Looking After Your Instrument > Brass\nOil the valves before you play and grease the slides once a month. Give the instrument a bath in lukewarm water every three months; hot water damages the lacquer. A stuck mouthpiece is a job for the workshop, which removes it free of charge. Pliers cause dents that cost far more.",
+        "Workshop Safety Rules > Dust\nRosewood, ebony and mother-of-pearl dust is harmful. Work with these materials only at the bench with the downdraught table. Sweep nothing: use the vacuum cleaner of class M.",
+        "Practice Rooms > House rules\nLeave the room as you found it. Only water in closed bottles is allowed. Keep the windows shut while you play, because the neighbours in Tannery Yard have young children. Grand piano lids are opened by staff only. Food, smoking and animals are not allowed, with the exception of assistance dogs."
+      ],
+      "error": null,
+      "latency_ms": 7.166,
+      "input_tokens": 251,
+      "output_tokens": 24,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.4,
+          "reason": "2 of 5 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Rags with oil or varnish can catch fire on their own.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "The bin is emptied every evening.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": false,
+              "subject": "The fire regulations require such a bin in every workshop.",
+              "reason": "No context mentions regulations."
+            },
+            {
+              "passed": false,
+              "subject": "The insurance only pays if the bin is used.",
+              "reason": "Insurance is not mentioned."
+            },
+            {
+              "passed": false,
+              "subject": "A few years ago a rag started a fire in the annex.",
+              "reason": "No context mentions a fire in the past."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Gives the reason: the rags can catch fire on their own."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Care of brass instruments."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Rules about dust."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "House rules of the practice rooms."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Rags with oil or varnish can catch fire on their own.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.89,
+          "reason": "Gives the reason, with some background.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Gives the reason, with some background.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: The reason is the same as in the reference.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: The reason is the same as in the reference."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q04",
+      "question": "How much does it cost if I bring my instrument back ten days after the hire ended?",
+      "reference": "£18: four days are free, and the other six cost £3 each.",
+      "answer": "It costs £18. The first four days are a grace period, and each of the other six days costs £3.",
+      "contexts": [
+        "Hire Agreement: Terms for Members > Returning an instrument late\nWhen the hire has ended, you have a grace period of four days. After that we charge £3 for every day, up to a limit of £75 per instrument. If an instrument is still missing after 35 days, we treat it as lost and invoice the replacement value.",
+        "Hire Agreement: Terms for Members > Deposits\nA deposit is taken when the instrument leaves the building and returned within ten working days after it comes back.  \n| Instrument | Deposit |\n|---|---|\n| Violin, viola | £60 |\n| Cello | £140 |\n| Double bass | £220 |\n| Flute, clarinet, trumpet | £50 |\n| Euphonium, tuba | £180 |\n| Digital piano | £150 |\n| Upright piano | £300 |  \nMembers who have hired without a late payment for three years pay half the deposit on their next instrument.",
+        "Hire Agreement: Terms for Members > Ending the hire\nGive 14 days' notice by email or at the desk. Bring the instrument, the case and every accessory on the hire slip. We inspect it while you wait. Normal wear is free, and missing accessories are charged at the prices on the back of the slip.",
+        "Hire Agreement: Terms for Members > Taking an instrument out of the country\nYou may travel with a hired instrument for up to 28 days if you ask in writing two weeks ahead. We give you a letter of ownership for customs. Pianos and double basses may not leave the country. For instruments with an ebony fingerboard, check the plant protection rules of your destination yourself."
+      ],
+      "error": null,
+      "latency_ms": 7.77,
+      "input_tokens": 305,
+      "output_tokens": 20,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "3 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The first four days are a grace period.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "Each further day costs £3.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "Ten days late cost £18.",
+              "reason": "Six days at £3 each, which follows from context 1."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Has the grace period and the charge per day."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Deposits."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Ending the hire."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Travelling abroad."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.6667,
+          "reason": "2 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The cost is £18.",
+              "reason": "The sum itself is not in the contexts."
+            },
+            {
+              "passed": true,
+              "subject": "Four days are free.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "The other days cost £3 each.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.96,
+          "reason": "Gives the amount and explains it.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Gives the amount and explains it.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: Same amount and same calculation as in the reference.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: Same amount and same calculation as in the reference."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q05",
+      "question": "How do I register my number plate when I park at Tannery Yard?",
+      "reference": "Type the number into the screen beside the entrance. Visitors then park free for two hours.",
+      "answer": "Type your number plate into the screen beside the entrance. A camera reads the plates, and visitors can park free for two hours.",
+      "contexts": [
+        "Frequently Asked Questions > Is the building accessible?\nTannery Yard has a ramp and a lift; Alder, Birch and Hazel are on the ground floor and Rowan on the first. The annex in Kettle Lane has two steps, and staff bring the counter to you if you ring the bell.",
+        "Staff Handbook (extract) > Working alone\nNobody uses the spray booth, the band saw or the piano hoist alone. If you are the last person in the annex, text the duty phone when you arrive and when you leave. The duty phone calls you every 90 minutes; if you miss two calls, somebody drives over.",
+        "Minutes of the Board, 12 March 2026 > Reports and decisions\nUnder other business the board fixed the summer break: both buildings stay shut from 3 to 16 August, and no deliveries go out in that time. The barrier at the car park will be replaced by a camera, which reads number plates; visitors get two hours free and type their number into the screen beside the entrance. The coffee machine in the staff room stays.",
+        "Repair Workshop: Customer Information > Handing in an instrument\nBring the instrument to the counter in Kettle Lane, Tuesday to Friday from 9:30 to 17:00 and Saturday from 10:00 to 13:00. No appointment is needed for strings and woodwind. For pianos a technician comes to your home. Remove shoulder rests, music and personal things from the case."
+      ],
+      "error": null,
+      "latency_ms": 7.208,
+      "input_tokens": 292,
+      "output_tokens": 31,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.6667,
+          "reason": "2 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "You type your number into the screen beside the entrance.",
+              "reason": "Stated in context 3."
+            },
+            {
+              "passed": false,
+              "subject": "A camera reads the plates.",
+              "reason": "Context 3 says that the camera will replace the barrier, so it may not be there yet."
+            },
+            {
+              "passed": true,
+              "subject": "Visitors can park free for two hours.",
+              "reason": "Stated in context 3."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.3333,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "Access to the building, not parking."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Working alone in the annex."
+            },
+            {
+              "passed": true,
+              "subject": "Context 3",
+              "reason": "Explains the screen beside the entrance and the two free hours."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Handing in an instrument."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Visitors type the number into the screen beside the entrance.",
+              "reason": "Stated in context 3."
+            },
+            {
+              "passed": true,
+              "subject": "They park free for two hours.",
+              "reason": "Stated in context 3."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.87,
+          "reason": "Explains what to do, with a short remark about the camera.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Explains what to do, with a short remark about the camera.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: Same steps as in the reference.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: Same steps as in the reference."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "question": "What is the price of a delivery to Merrow Sound for a piano on a Thursday?",
+      "reference": "£154 for one way, the price for a piano from Tuesday to Friday.",
+      "answer": "A piano delivery to Merrow Sound on a Thursday costs £35, plus £25 per flight of stairs if the piano has to be carried up.",
+      "contexts": [
+        "Delivery and Collection > Prices by village\n| Merrow Sound | E | 35 | 44 | 54 | 66 | 154 | 191 |\n| Skerry Haven | E | 33 | 42 | 52 | 64 | 150 | 185 |",
+        "Delivery and Collection > Places that are not on the list\nFor other places the price is worked out by distance: £1.10 per mile for small instruments and £3.40 per mile for pianos, measured one way from Tannery Yard. We do not deliver further than 70 miles.",
+        "Delivery and Collection > Stairs and narrow doors\nPianos are carried up to the first floor for £25 per flight of stairs. Above the first floor we need a lift that carries 400 kg. Measure doors and corners before you book: an upright piano needs a width of 78 cm. If the piano does not fit and we have to take it back, the delivery price is due anyway.",
+        "Practice Rooms > The rooms\n| Room | Size | Equipment | Price per hour |\n|---|---|---|---|\n| Alder | 2 people | mirror, two stands | £5 |\n| Birch | 4 people | upright piano | £8 |\n| Hazel | 6 people | digital piano, small amplifier | £9 |\n| Rowan | 14 people | grand piano, recording set | £17 |  \nPercussion is allowed in Hazel and Rowan only."
+      ],
+      "error": null,
+      "latency_ms": 6.805,
+      "input_tokens": 247,
+      "output_tokens": 19,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.5,
+          "reason": "1 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "A piano delivery to Merrow Sound on a Thursday costs £35.",
+              "reason": "The row for Merrow Sound in context 1 has six numbers without column names. Nothing says that 35 is the price for a piano."
+            },
+            {
+              "passed": true,
+              "subject": "Carrying the piano up costs £25 per flight of stairs.",
+              "reason": "Stated in context 3."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Has the row for Merrow Sound with the right number in it, but without column names."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Prices for places that are not on the list."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Stairs and doors, not the price of the trip."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Practice rooms."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 1 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The price for a piano to Merrow Sound from Tuesday to Friday is £154 for one way.",
+              "reason": "154 is in the row of context 1, but the contexts do not say what it stands for."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.92,
+          "reason": "Gives a price for exactly this delivery.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Gives a price for exactly this delivery.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says £35, the reference £154.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says £35, the reference £154."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q07",
+      "question": "Can a wheelchair user reach the grand piano?",
+      "reference": "Yes. The grand piano is in Rowan on the first floor of Tannery Yard, and the building has a ramp and a lift.",
+      "answer": "I do not know. The context says that grand piano lids are opened by staff only and that assistance dogs are allowed, but nothing about access for wheelchair users.",
+      "contexts": [
+        "Workshop Safety Rules > Moving pianos\nA piano is moved by at least three people, or by two with the hoist. Uprights are strapped to the skid board. The hoist carries 450 kg and is inspected every March. Closed shoes with steel caps are compulsory.",
+        "Delivery and Collection > Stairs and narrow doors\nPianos are carried up to the first floor for £25 per flight of stairs. Above the first floor we need a lift that carries 400 kg. Measure doors and corners before you book: an upright piano needs a width of 78 cm. If the piano does not fit and we have to take it back, the delivery price is due anyway.",
+        "Practice Rooms > House rules\nLeave the room as you found it. Only water in closed bottles is allowed. Keep the windows shut while you play, because the neighbours in Tannery Yard have young children. Grand piano lids are opened by staff only. Food, smoking and animals are not allowed, with the exception of assistance dogs.",
+        "Repair Workshop: Customer Information > Handing in an instrument\nBring the instrument to the counter in Kettle Lane, Tuesday to Friday from 9:30 to 17:00 and Saturday from 10:00 to 13:00. No appointment is needed for strings and woodwind. For pianos a technician comes to your home. Remove shoulder rests, music and personal things from the case."
+      ],
+      "error": null,
+      "latency_ms": 7.966,
+      "input_tokens": 270,
+      "output_tokens": 15,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "3 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Grand piano lids are opened by staff only.",
+              "reason": "Stated in context 3."
+            },
+            {
+              "passed": true,
+              "subject": "Assistance dogs are allowed.",
+              "reason": "Stated in context 3."
+            },
+            {
+              "passed": true,
+              "subject": "The context says nothing about access for wheelchair users.",
+              "reason": "Correct for all four contexts."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "About moving pianos in the workshop."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "About carrying a delivered piano upstairs."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "House rules without anything on access."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Handing in an instrument for repair."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The grand piano is in Rowan on the first floor of Tannery Yard.",
+              "reason": "The room and the floor are not in the contexts."
+            },
+            {
+              "passed": false,
+              "subject": "The building has a ramp and a lift.",
+              "reason": "No context mentions a ramp or a lift for visitors."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is that it is not known.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is that it is not known.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer does not say that there is a ramp and a lift.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer does not say that there is a ramp and a lift."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "question": "Is there a family membership?",
+      "reference": "Not yet. Several parents have asked for a family level, and the membership secretary will bring a proposal with figures to the board meeting in June 2026.",
+      "answer": "No. There are four levels of membership: Supporter, Junior for people under 18, Player and Ensemble. An Ensemble membership covers up to 12 people and costs £120 a year.",
+      "contexts": [
+        "Membership of the Quillhaven Instrument Cooperative > Who can join\nAnyone who lives, works or studies within 40 miles of Marrowby can apply. Applicants under 18 need the signature of a parent or guardian. Joining takes about ten minutes at the front desk in Tannery Yard; bring one proof of address. You do not have to be a member to have an instrument repaired, but only members can hire one.",
+        "Membership of the Quillhaven Instrument Cooperative > Membership levels\n| Level | Yearly fee | Discount on hire | Practice time included | Vote at the general meeting |\n|---|---|---|---|---|\n| Supporter | £18 | none | none | no |\n| Junior (under 18) | £12 | 10% | 1 hour a month | no |\n| Player | £46 | 10% | 2 hours a month | yes |\n| Ensemble (up to 12 people) | £120 | 15% | 6 hours a month | one vote for the ensemble |  \nUnused practice time does not roll over to the next month.",
+        "Membership of the Quillhaven Instrument Cooperative > Pausing your membership\nA Player can pause the membership once in any two-year period, for between two and six months, for example because of illness, a new baby or work abroad. Ask at least ten days before the pause should start. During a pause you keep your share and your vote, but you cannot hire instruments or book rooms.",
+        "Membership of the Quillhaven Instrument Cooperative\nQuillhaven is owned by the people who play its instruments. This page explains the levels of membership, what they cost and what a member may expect."
+      ],
+      "error": null,
+      "latency_ms": 7.359,
+      "input_tokens": 276,
+      "output_tokens": 29,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "3 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "There is no family membership.",
+              "reason": "The table in context 2 has no such level."
+            },
+            {
+              "passed": true,
+              "subject": "The levels are Supporter, Junior, Player and Ensemble.",
+              "reason": "Listed in context 2."
+            },
+            {
+              "passed": true,
+              "subject": "An Ensemble membership covers up to 12 people and costs £120 a year.",
+              "reason": "Listed in context 2."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.5,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "Who can join, nothing about families."
+            },
+            {
+              "passed": true,
+              "subject": "Context 2",
+              "reason": "Shows the existing levels, so one can see that there is no family level."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "About pausing a membership."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Only the introduction of the page."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.3333,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "There is no family membership yet.",
+              "reason": "Follows from the list of levels in context 2."
+            },
+            {
+              "passed": false,
+              "subject": "Several parents have asked for a family level.",
+              "reason": "Not in the contexts."
+            },
+            {
+              "passed": false,
+              "subject": "The membership secretary will bring a proposal with figures to the board meeting in June 2026.",
+              "reason": "Not in the contexts."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.93,
+          "reason": "Says no and lists the levels that exist.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Says no and lists the levels that exist.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.5,
+          "reason": "Level 1: Right that there is no family level now, but the planned proposal is missing.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 1: Right that there is no family level now, but the planned proposal is missing."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "question": "How warm may it get in the glue pot?",
+      "reference": "Hide glue is kept at 60 degrees.",
+      "answer": "Hide glue is kept at 60 degrees, and the pots switch off by themselves after four hours. Glue must not be heated in the kitchen microwave. Heat and dry air matter in other places too: wooden instruments should stay between 45% and 60% relative humidity and away from radiators, and in a heated winter flat the air is often below 35%, so a humidifier in the case helps. Brass instruments should be bathed in lukewarm water every three months, because hot water damages the lacquer. Spirit varnish, acetone and lacquer thinner belong in the yellow steel cabinet, and rags with oil go into the lidded metal bin.",
+      "contexts": [
+        "Workshop Safety Rules > Hot glue\nHide glue is kept at 60 degrees. The pots switch off by themselves after four hours. Do not heat glue in the kitchen microwave.",
+        "Looking After Your Instrument > Air and temperature\nWood moves with the air around it. Keep wooden instruments between 45% and 60% relative humidity and away from radiators, fireplaces and car boots. In a heated winter flat the air is often below 35%. A small humidifier in the case helps; refill it once a week.",
+        "Workshop Safety Rules > Solvents and varnish\nSpirit varnish, acetone and lacquer thinner stay in the yellow steel cabinet. Take out only what you need for the day, at most half a litre. Rags with oil or varnish go into the lidded metal bin, which is emptied every evening because rags can catch fire on their own.",
+        "Looking After Your Instrument > Brass\nOil the valves before you play and grease the slides once a month. Give the instrument a bath in lukewarm water every three months; hot water damages the lacquer. A stuck mouthpiece is a job for the workshop, which removes it free of charge. Pliers cause dents that cost far more."
+      ],
+      "error": null,
+      "latency_ms": 7.142,
+      "input_tokens": 240,
+      "output_tokens": 8,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "7 of 7 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Hide glue is kept at 60 degrees.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "The pots switch off after four hours.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "Glue must not be heated in the kitchen microwave.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "Wooden instruments should stay between 45% and 60% relative humidity and away from radiators.",
+              "reason": "Stated in context 2."
+            },
+            {
+              "passed": true,
+              "subject": "In a heated winter flat the air is often below 35%.",
+              "reason": "Stated in context 2."
+            },
+            {
+              "passed": true,
+              "subject": "Brass instruments should be bathed in lukewarm water every three months.",
+              "reason": "Stated in context 4."
+            },
+            {
+              "passed": true,
+              "subject": "Varnish, acetone and thinner belong in the yellow steel cabinet, oily rags in the lidded bin.",
+              "reason": "Stated in context 3."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Gives the temperature of the glue."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Humidity for instruments."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Solvents and rags."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Care of brass instruments."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Hide glue is kept at 60 degrees.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.41,
+          "reason": "The figure is there, but most of the text is about humidity, brass and solvents, which nobody asked for.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The figure is there, but most of the text is about humidity, brass and solvents, which nobody asked for.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: 60 degrees is right.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: 60 degrees is right."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "question": "Do you offer a discount for university students?",
+      "reference": "The documents do not mention a discount for students. The right answer is that this is not known.",
+      "answer": "I do not know. The context does not mention a discount for university students.",
+      "contexts": [
+        "Frequently Asked Questions > All other questions in short\nDo you take cash? Up to £50, at the front desk only; for everything else use a card or a bank transfer. Do you give gift vouchers? Yes, from £10, valid for three years, and they can be used for hire, repairs, rooms and membership. Do you hire amplifiers? Only together with a digital piano, for £8 a month. Can I leave my own instrument with you while I am on holiday? Yes, members can store one instrument in the climate-controlled room for £11 a month, for four months at the most. Do you sell sheet music? Only second-hand, from the shelves in the corridor, at £2 a book; the money goes to the schools programme. Do you have left-handed violins? Three, in full size, and there is a waiting list. Can I play before I buy? You may take a violin or a viola home for five days against its full price on your card. Do you send reeds and strings by post? Yes, for £2.90 per parcel, and free of charge above £35. Can I change my teacher? Of course, and you do not have to give a reason. Are there orchestras for adult beginners? The Late Starters meet in Rowan on Tuesday evenings at 19:30 and ask £4 per evening. Can I volunteer? We are always looking for people who sort music, sew case covers or drive with the van; write to the desk. Do you print photos of my child on the website? Never without a signed form. Why is there a red tag on the cello in the window? It belongs to the heritage collection and is not for hire. Can I bring my dog? Only assistance dogs. Where can I leave my bicycle? In the racks behind the annex, not against the railings of the neighbours. Do you lend music stands? Yes, with a £10 deposit, for two weeks. May I film a lesson? If the teacher agrees. Do you have a newsletter? It comes out four times a year, by email.",
+        "Frequently Asked Questions > Do you give lessons?\nYes. We keep a list of 27 teachers who work in our practice rooms. A trial lesson of 30 minutes costs £15. After that you agree the price with the teacher and pay the teacher directly. The cooperative takes no commission.",
+        "Schools Programme > Visiting teachers\nA visiting teacher costs £39 for a lesson of 45 minutes, including preparation. Travel is free within 15 miles; beyond that we charge 45p per mile. We need at least two lessons in a row on the same morning. If a school cancels a visit less than three working days ahead, the full price is due.",
+        "Hire Agreement: Terms for Members > Monthly rates\nRates are per month and before the member discount: violin or viola £14, cello £24, double bass £36, flute or clarinet £13, trumpet £12, euphonium £27, tuba £34, digital piano £29, upright piano £42. A fractional-size violin (half size and smaller) costs £9."
+      ],
+      "error": null,
+      "latency_ms": 7.164,
+      "input_tokens": 553,
+      "output_tokens": 19,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The context does not mention a discount for university students.",
+              "reason": "Correct for all four contexts."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "Many short answers, none about students."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Lessons and teachers."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Visiting teachers for schools."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Monthly rates without a word about students."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 1 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The documents do not mention a discount for students.",
+              "reason": "This is a remark about the documents and cannot be found in a context."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is that it is not known.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is that it is not known.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: The reference expects the answer that this is not known.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: The reference expects the answer that this is not known."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "question": "Do you lend music stands?",
+      "reference": "Yes, for two weeks, with a £10 deposit.",
+      "answer": "The context only mentions loan instruments: if a repair takes longer than two weeks, members can borrow a simple instrument for £5 a week. I do not know whether music stands are lent.",
+      "contexts": [
+        "Frequently Asked Questions > All other questions in short\nDo you take cash? Up to £50, at the front desk only; for everything else use a card or a bank transfer. Do you give gift vouchers? Yes, from £10, valid for three years, and they can be used for hire, repairs, rooms and membership. Do you hire amplifiers? Only together with a digital piano, for £8 a month. Can I leave my own instrument with you while I am on holiday? Yes, members can store one instrument in the climate-controlled room for £11 a month, for four months at the most. Do you sell sheet music? Only second-hand, from the shelves in the corridor, at £2 a book; the money goes to the schools programme. Do you have left-handed violins? Three, in full size, and there is a waiting list. Can I play before I buy? You may take a violin or a viola home for five days against its full price on your card. Do you send reeds and strings by post? Yes, for £2.90 per parcel, and free of charge above £35. Can I change my teacher? Of course, and you do not have to give a reason. Are there orchestras for adult beginners? The Late Starters meet in Rowan on Tuesday evenings at 19:30 and ask £4 per evening. Can I volunteer? We are always looking for people who sort music, sew case covers or drive with the van; write to the desk. Do you print photos of my child on the website? Never without a signed form. Why is there a red tag on the cello in the window? It belongs to the heritage collection and is not for hire. Can I bring my dog? Only assistance dogs. Where can I leave my bicycle? In the racks behind the annex, not against the railings of the neighbours. Do you lend music stands? Yes, with a £10 deposit, for two weeks. May I film a lesson? If the teacher agrees. Do you have a newsletter? It comes out four times a year, by email.",
+        "Repair Workshop: Customer Information > Loan instruments during a repair\nIf a repair takes longer than two weeks, members can borrow a simple instrument of the same kind for £5 a week. Non-members leave a card authorisation of £100. Loan instruments are not available for pianos, harpsichords or left-handed instruments.",
+        "Looking After Your Instrument\nA short guide for members who hire or own an instrument.",
+        "Frequently Asked Questions > Can I sell you my old instrument?\nWe buy string and brass instruments in good condition. A valuation is free on Thursday afternoons. We pay by bank transfer within a week, or you take 15% more as credit for hire and repairs. We do not buy pianos, organs or electric guitars."
+      ],
+      "error": null,
+      "latency_ms": 7.528,
+      "input_tokens": 508,
+      "output_tokens": 5,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.5,
+          "reason": "1 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Members can borrow a simple instrument for £5 a week if a repair takes longer than two weeks.",
+              "reason": "Stated in context 2."
+            },
+            {
+              "passed": false,
+              "subject": "The context only mentions loan instruments.",
+              "reason": "Context 1 also says that music stands are lent with a £10 deposit."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "One of the many short answers says that music stands are lent for two weeks with a £10 deposit."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Loan instruments during a repair."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Only the introduction of the care guide."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Selling an old instrument."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Music stands are lent for two weeks.",
+              "reason": "Stated in context 1, close to the end."
+            },
+            {
+              "passed": true,
+              "subject": "The deposit is £10.",
+              "reason": "In context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer does not say whether music stands are lent.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer does not say whether music stands are lent.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The reference says yes, for two weeks with a £10 deposit.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The reference says yes, for two weeks with a £10 deposit."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "question": "I am leaving Quillhaven. What happens to the £25 I paid at the start?",
+      "reference": "It is your member share. You get it back within 60 days by bank transfer, once all hired instruments are back and no invoice is open.",
+      "answer": "The £25 is your member share, so you get it back. It is repaid within 60 days by bank transfer, once all hired instruments are back and no invoice is open.",
+      "contexts": [
+        "Membership of the Quillhaven Instrument Cooperative > Leaving the cooperative\nSend an email or a letter to the membership secretary. Leaving takes effect at the end of the current month. The share is repaid within 60 days, by bank transfer only, once all hired instruments are back and no invoice is open. Yearly fees are not refunded in part.",
+        "Membership of the Quillhaven Instrument Cooperative > Paying the yearly fee\nThe fee is due on the day you joined, every year. We send a reminder three weeks before. If the fee is still unpaid 30 days after the due date, the membership lapses, the hire discount stops and booked practice rooms are released. A lapsed member who returns within a year pays a £5 reinstatement charge instead of buying a new member share.",
+        "Membership of the Quillhaven Instrument Cooperative > The member share\nEvery new Player or Ensemble member buys one share of £25. The share is not a fee: it stays yours, earns no interest and is paid back when you leave. Supporters and Juniors do not buy a share.",
+        "Practice Rooms > Cancelling a booking\nCancel at least 24 hours before the start and you pay nothing. Later than that, half the price is due. If you do not come at all, the full price is due, and after three such cases in six months online booking is blocked for 60 days."
+      ],
+      "error": null,
+      "latency_ms": 7.813,
+      "input_tokens": 289,
+      "output_tokens": 9,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "4 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The £25 is the member share.",
+              "reason": "Stated in context 3."
+            },
+            {
+              "passed": true,
+              "subject": "It is paid back when you leave.",
+              "reason": "Stated in contexts 1 and 3."
+            },
+            {
+              "passed": true,
+              "subject": "It is repaid within 60 days by bank transfer.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "All hired instruments must be back and no invoice may be open.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.8333,
+          "reason": "2 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Says when and how the share is repaid."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "The yearly fee."
+            },
+            {
+              "passed": true,
+              "subject": "Context 3",
+              "reason": "Explains that the £25 is a share and is paid back."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Cancelling a room."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "3 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The £25 is the member share.",
+              "reason": "Stated in context 3."
+            },
+            {
+              "passed": true,
+              "subject": "It is repaid within 60 days by bank transfer.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "All hired instruments must be back and no invoice may be open.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.93,
+          "reason": "Explains what the money is and when it comes back.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Explains what the money is and when it comes back.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: Everything agrees with the reference.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: Everything agrees with the reference."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "question": "What tag colour means that an instrument is kept for a school?",
+      "reference": "Blue.",
+      "answer": "I do not know. The context does not say which colour is used for instruments that are kept for a school.",
+      "contexts": [
+        "Staff Handbook (extract) > Stock room labels\nEvery instrument in stock carries a coloured tag. Green means ready to go out, amber means waiting for inspection, blue means reserved for a school, and red means heritage collection. Instruments without a tag do not leave the building. A tag is changed only by the person who has signed the inspection card.",
+        "Schools Programme > Class sets\nA class set is a group of at least ten instruments of the same kind. Violins, ukuleles, trumpets and clarinets are available as class sets. The price is £6.50 per instrument and month, all year round, with nothing to pay in August. Schools do not leave a deposit.",
+        "Hire Agreement: Terms for Members\nThese terms apply to every instrument that a private member hires. Schools have their own terms, see the Schools Programme.",
+        "Schools Programme > Length of the contract\nSchool contracts run from 1 September to 31 July. A new contract must be signed by 20 June, because we prepare the instruments during the summer. A school that signs later gets what is left. Contracts can be ended early only if the school closes or the class is dissolved."
+      ],
+      "error": null,
+      "latency_ms": 7.44,
+      "input_tokens": 244,
+      "output_tokens": 9,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.0,
+          "reason": "0 of 1 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The context does not say which colour is used for instruments that are kept for a school.",
+              "reason": "Context 1 says that blue means reserved for a school."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Explains the colours of the tags, blue is for schools."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Class sets, no colours."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Only the introduction of the hire terms."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Length of school contracts."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The colour is blue.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is that it is not known.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is that it is not known.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The reference says blue, the answer does not know.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The reference says blue, the answer does not know."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "question": "What is the number of the duty phone?",
+      "reference": "The duty phone has the number 0555 014 733.",
+      "answer": "The context does not give the number of the duty phone. It only says that you text it when you arrive at the annex and when you leave, if you are the last person there.",
+      "contexts": [
+        "Staff Handbook (extract) > Working alone\nNobody uses the spray booth, the band saw or the piano hoist alone. If you are the last person in the annex, text the duty phone when you arrive and when you leave. The duty phone calls you every 90 minutes; if you miss two calls, somebody drives over.",
+        "Delivery and Collection > Booking a delivery\nBook by phone or at the desk at least three working days ahead. You get a time window of two hours by text message the evening before. Somebody aged 18 or over must be at home and sign for the instrument.",
+        "Staff Handbook (extract) > Sickness\nPhone your team leader before your shift starts. From the fourth day on we need a certificate. Full pay continues for eight weeks, then half pay for another eight.",
+        "Repair Workshop: Customer Information > Handing in an instrument\nBring the instrument to the counter in Kettle Lane, Tuesday to Friday from 9:30 to 17:00 and Saturday from 10:00 to 13:00. No appointment is needed for strings and woodwind. For pianos a technician comes to your home. Remove shoulder rests, music and personal things from the case."
+      ],
+      "error": null,
+      "latency_ms": 5.721,
+      "input_tokens": 237,
+      "output_tokens": 20,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The number of the duty phone is not in the context.",
+              "reason": "Correct, no number appears in any context."
+            },
+            {
+              "passed": true,
+              "subject": "The last person in the annex texts the duty phone on arrival and on leaving.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "Mentions the duty phone, but not its number."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "About booking a delivery."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "About reporting sick."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "About the counter in Kettle Lane."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 1 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The duty phone has the number 0555 014 733.",
+              "reason": "The number is in none of the contexts."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer says that the number is not available.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer says that the number is not available.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The number is missing.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The number is missing."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q15",
+      "question": "How long do I have to wait before tuning a piano after moving house?",
+      "reference": "Three weeks.",
+      "answer": "Wait three weeks after the move before you have the piano tuned.",
+      "contexts": [
+        "Looking After Your Instrument > Pianos\nHave an acoustic piano tuned twice a year, best in April and in October, when the heating season ends and begins. Place it against an inner wall. Do not put plants or drinks on it. After a move, wait three weeks before the first tuning.",
+        "Repair Workshop: Customer Information > Handing in an instrument\nBring the instrument to the counter in Kettle Lane, Tuesday to Friday from 9:30 to 17:00 and Saturday from 10:00 to 13:00. No appointment is needed for strings and woodwind. For pianos a technician comes to your home. Remove shoulder rests, music and personal things from the case.",
+        "Repair Workshop: Customer Information > Loan instruments during a repair\nIf a repair takes longer than two weeks, members can borrow a simple instrument of the same kind for £5 a week. Non-members leave a card authorisation of £100. Loan instruments are not available for pianos, harpsichords or left-handed instruments.",
+        "Workshop Safety Rules > Moving pianos\nA piano is moved by at least three people, or by two with the hoist. Uprights are strapped to the skid board. The hoist carries 450 kg and is inspected every March. Closed shoes with steel caps are compulsory."
+      ],
+      "error": null,
+      "latency_ms": 6.312,
+      "input_tokens": 260,
+      "output_tokens": 10,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "After a move you should wait three weeks before the first tuning.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Says to wait three weeks after a move."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Handing in an instrument."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Loan instruments."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "How pianos are moved in the workshop."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The waiting time is three weeks.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.98,
+          "reason": "Answers exactly what was asked.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Answers exactly what was asked.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: Three weeks, as in the reference.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: Three weeks, as in the reference."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q16",
+      "question": "Can I collect my violin on 12 August?",
+      "reference": "No. In 2026 both buildings are closed from 3 to 16 August for the summer break.",
+      "answer": "I do not know. The context does not say on which days instruments can be collected.",
+      "contexts": [
+        "Schools Programme > Exchange of sizes\nPupils grow. For class sets of violins, sizes can be exchanged twice a year without charge, in the first week of January and in the week after Easter. Please send one list for the whole class instead of single requests.",
+        "Hire Agreement: Terms for Members > Buying the instrument you hire\nMany members end up buying. Half of the rent paid during the first twelve months is taken off the sale price; rent paid later does not count. The offer applies to violins, violas, cellos, flutes and clarinets that are at least two years old. It does not apply to pianos or to anything with a red inventory tag, because those belong to the heritage collection.",
+        "Frequently Asked Questions > All other questions in short\nDo you take cash? Up to £50, at the front desk only; for everything else use a card or a bank transfer. Do you give gift vouchers? Yes, from £10, valid for three years, and they can be used for hire, repairs, rooms and membership. Do you hire amplifiers? Only together with a digital piano, for £8 a month. Can I leave my own instrument with you while I am on holiday? Yes, members can store one instrument in the climate-controlled room for £11 a month, for four months at the most. Do you sell sheet music? Only second-hand, from the shelves in the corridor, at £2 a book; the money goes to the schools programme. Do you have left-handed violins? Three, in full size, and there is a waiting list. Can I play before I buy? You may take a violin or a viola home for five days against its full price on your card. Do you send reeds and strings by post? Yes, for £2.90 per parcel, and free of charge above £35. Can I change my teacher? Of course, and you do not have to give a reason. Are there orchestras for adult beginners? The Late Starters meet in Rowan on Tuesday evenings at 19:30 and ask £4 per evening. Can I volunteer? We are always looking for people who sort music, sew case covers or drive with the van; write to the desk. Do you print photos of my child on the website? Never without a signed form. Why is there a red tag on the cello in the window? It belongs to the heritage collection and is not for hire. Can I bring my dog? Only assistance dogs. Where can I leave my bicycle? In the racks behind the annex, not against the railings of the neighbours. Do you lend music stands? Yes, with a £10 deposit, for two weeks. May I film a lesson? If the teacher agrees. Do you have a newsletter? It comes out four times a year, by email.",
+        "Repair Workshop: Customer Information > Prices for common jobs\n| Job | Members | Non-members |\n|---|---|---|\n| Violin set-up | £38 | £46 |\n| Cello set-up | £62 | £75 |\n| Violin bow rehair | £34 | £41 |\n| Cello or bass bow rehair | £39 | £47 |\n| Clarinet repad | £135 | £160 |\n| Trumpet service and clean | £48 | £58 |\n| Piano tuning at home | £68 | £82 |"
+      ],
+      "error": null,
+      "latency_ms": 6.122,
+      "input_tokens": 564,
+      "output_tokens": 13,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": null,
+          "reason": "0 of 0 passed.",
+          "checks": [],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "Exchange of sizes for schools."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Buying a hired instrument."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "A mix of short answers, none about August or closing days."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Prices of repairs."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 1 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "In 2026 both buildings are closed from 3 to 16 August.",
+              "reason": "No context mentions closing dates in August."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is that it is not known.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is that it is not known.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The reference says no because of the summer break. The answer does not know.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The reference says no because of the summer break. The answer does not know."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q17",
+      "question": "How much does tuning cost and how often should it be done?",
+      "reference": "A piano should be tuned twice a year, best in April and October. Tuning at home costs £68 for members and £82 for non-members.",
+      "answer": "An acoustic piano should be tuned twice a year, best in April and in October. After a move, wait three weeks before the first tuning.",
+      "contexts": [
+        "Looking After Your Instrument > Pianos\nHave an acoustic piano tuned twice a year, best in April and in October, when the heating season ends and begins. Place it against an inner wall. Do not put plants or drinks on it. After a move, wait three weeks before the first tuning.",
+        "Repair Workshop: Customer Information > Prices for common jobs\n| Job | Members | Non-members |\n|---|---|---|\n| Violin set-up | £38 | £46 |\n| Cello set-up | £62 | £75 |\n| Violin bow rehair | £34 | £41 |\n| Cello or bass bow rehair | £39 | £47 |\n| Clarinet repad | £135 | £160 |\n| Trumpet service and clean | £48 | £58 |\n| Piano tuning at home | £68 | £82 |",
+        "Hire Agreement: Terms for Members > Returning an instrument late\nWhen the hire has ended, you have a grace period of four days. After that we charge £3 for every day, up to a limit of £75 per instrument. If an instrument is still missing after 35 days, we treat it as lost and invoice the replacement value.",
+        "Hire Agreement: Terms for Members > Swapping to a bigger size\nChildren outgrow small violins and cellos. The first change of size in any twelve months is free. Every further change in the same period costs £11. Bring the old instrument with its bow and case; the new size is normally handed over on the spot, and the monthly rate changes from the next bill."
+      ],
+      "error": null,
+      "latency_ms": 6.171,
+      "input_tokens": 272,
+      "output_tokens": 19,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "3 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "An acoustic piano should be tuned twice a year.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "The best months are April and October.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "After a move you should wait three weeks before the first tuning.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "2 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Says how often a piano should be tuned."
+            },
+            {
+              "passed": true,
+              "subject": "Context 2",
+              "reason": "Has the price of tuning at home for members and non-members."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Late return of a hired instrument."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Changing to a bigger size."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "3 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "A piano should be tuned twice a year, best in April and October.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "Tuning at home costs £68 for members.",
+              "reason": "Listed in context 2."
+            },
+            {
+              "passed": true,
+              "subject": "Tuning at home costs £82 for non-members.",
+              "reason": "Listed in context 2."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.63,
+          "reason": "Answers how often, but says nothing about the cost.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Answers how often, but says nothing about the cost.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.5,
+          "reason": "Level 1: How often is right, but the cost is missing.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 1: How often is right, but the cost is missing."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q18",
+      "question": "What is the mileage rate?",
+      "reference": "45p per mile. The first 15 miles are free.",
+      "answer": "The mileage rate for private cars is 42p.",
+      "contexts": [
+        "Staff Handbook (extract) > Expenses\nClaims go to the office by the 5th of the following month, with receipts. The mileage rate for private cars is 42p. Meals are paid up to £14 a day when you are away for more than ten hours. Anything above £80 needs approval before you spend the money.",
+        "Delivery and Collection > Places that are not on the list\nFor other places the price is worked out by distance: £1.10 per mile for small instruments and £3.40 per mile for pianos, measured one way from Tannery Yard. We do not deliver further than 70 miles.",
+        "Schools Programme > Visiting teachers\nA visiting teacher costs £39 for a lesson of 45 minutes, including preparation. Travel is free within 15 miles; beyond that we charge 45p per mile. We need at least two lessons in a row on the same morning. If a school cancels a visit less than three working days ahead, the full price is due.",
+        "Delivery and Collection > Failed delivery\nIf nobody is at home we wait ten minutes and then drive on. A second attempt costs half of the first price. After two attempts the order is cancelled and the hire does not start."
+      ],
+      "error": null,
+      "latency_ms": 5.106,
+      "input_tokens": 239,
+      "output_tokens": 8,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The mileage rate for private cars is 42p.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.3333,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "Rate for staff who use a private car, 42p, not the one in the reference."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Delivery prices by distance."
+            },
+            {
+              "passed": true,
+              "subject": "Context 3",
+              "reason": "Has the 45p per mile and the free 15 miles."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Failed deliveries."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The rate is 45p per mile.",
+              "reason": "Stated in context 3."
+            },
+            {
+              "passed": true,
+              "subject": "The first 15 miles are free.",
+              "reason": "Stated in context 3."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.96,
+          "reason": "Gives the rate directly.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Gives the rate directly.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says 42p, the reference says 45p.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says 42p, the reference says 45p."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q19",
+      "question": "How many days of annual leave do employees get?",
+      "reference": "25 days a year plus public holidays.",
+      "answer": "Employees get 27 days of holiday a year plus public holidays. Up to five unused days can be moved to the next year.",
+      "contexts": [
+        "Staff Handbook (extract) > Holiday\nEmployees have 27 days of holiday a year plus public holidays. Up to five unused days can be moved to the next year and must be taken by 31 March. Requests for more than one week need four weeks' notice. During the first two weeks of September nobody in the hire team can be away, because that is when the schools collect their sets.",
+        "Staff Handbook (extract) > Working time\nA full week has 36 hours. Desk staff work in two shifts, 8:45 to 14:00 and 13:15 to 18:15. The overlap is for the handover: open cases, missing keys, angry customers. Workshop staff choose their start between 7:00 and 9:30. Overtime must be agreed beforehand and is taken as free time within three months.",
+        "Staff Handbook (extract) > Sickness\nPhone your team leader before your shift starts. From the fourth day on we need a certificate. Full pay continues for eight weeks, then half pay for another eight.",
+        "Staff Handbook (extract) > Discounts for staff\nAfter the probation period of four months, employees hire one instrument free of charge and pay the cost of material plus 10% in the workshop. The offer is for the employee's own household and cannot be passed on."
+      ],
+      "error": null,
+      "latency_ms": 5.556,
+      "input_tokens": 256,
+      "output_tokens": 11,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Employees get 27 days of holiday a year plus public holidays.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "Up to five unused days can be moved to the next year.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Has the number of holidays for employees."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Working time."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Sickness."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Staff discounts."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.5,
+          "reason": "1 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Employees get 25 days a year.",
+              "reason": "Context 1 says 27 days."
+            },
+            {
+              "passed": true,
+              "subject": "Public holidays come on top.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.95,
+          "reason": "Answers directly with the number of days.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Answers directly with the number of days.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says 27 days, the reference says 25.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says 27 days, the reference says 25."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q20",
+      "question": "How large was the surplus in the 2025 accounts that the treasurer presented to the board?",
+      "reference": "The surplus was £9,300.",
+      "answer": "The treasurer reported an income of £412,000 for 2025, of which 58% came from hire. The size of the surplus is not given in the context.",
+      "contexts": [
+        "Minutes of the Board, 12 March 2026 > Reports and decisions\nThe minutes of the January meeting were approved. The chair thanked the volunteers who had cleared the snow in Tannery Yard. She reported on her visit to the instrument makers' fair in Aldwick, where the cooperative had a stand for the first time; 63 people left their address and nine have joined since then.  \nThe treasurer presented the accounts. Income in 2025 was £412,000, of which 58% came from hire, 23% from the workshop, 11% from schools and the rest from membership fees and rooms. There was a surplus of £9,300. He proposed to put £5,000 of it into the reserve and to use the rest for the lighting in the practice rooms. This was agreed without a vote against. The auditors will be asked for a new quote, as the present firm has raised its price twice.  \nPetra Lindqvist reported from the workshop. The waiting time for crack repairs is still too long. A third string repairer has been offered a contract and will probably start in May. The old band saw failed its inspection and was taken out of service. A replacement was ordered for £2,150. The apprentice, Jonah, passed the first part of his examination with distinction and will spend two weeks in June with a bow maker in Halvern.  \nThe roof of the annex has leaked again after the storm of 21 February. Three violas and a box of labels got wet. Two offers were compared. The board chose the firm Dunmere & Sons for £18,400, with work to begin after Easter, and decided that the store moves to the upper floor of the main building while the roof is open.  \nColm Ashby asked for a second van. The present one was off the road for eleven days last year, and deliveries had to be moved. After a long discussion the board refused the purchase for now and allowed a hire van for up to 25 days a year instead. The question comes back on the agenda in January 2027.  \nYusra Haddon said that the cooperative now has 1,312 members, 84 more than a year ago. Most of the growth is in the Junior level. Several parents had asked for a family level. She will bring a proposal with figures to the June meeting.  \nThe estate of the late Mrs Orla Penhallow has left the cooperative a harpsichord from 1931 and forty boxes of sheet music. The board accepted the gift with thanks. The harpsichord goes into the heritage collection and will not be hired out. Two volunteers will sort the music.",
+        "Minutes of the Board, 12 March 2026 > Next meeting\nThe board meets again on 11 June 2026 at 18:30. Papers must reach the chair one week before.",
+        "Minutes of the Board, 12 March 2026\nPresent: Imelda Forsgate (chair), Tobias Renn (treasurer), Yusra Haddon (membership secretary), Colm Ashby (operations), Petra Lindqvist (workshop). Apologies: none. The meeting began at 18:30 in Rowan.",
+        "Staff Handbook (extract) > Expenses\nClaims go to the office by the 5th of the following month, with receipts. The mileage rate for private cars is 42p. Meals are paid up to £14 a day when you are away for more than ten hours. Anything above £80 needs approval before you spend the money."
+      ],
+      "error": null,
+      "latency_ms": 6.865,
+      "input_tokens": 616,
+      "output_tokens": 5,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.6667,
+          "reason": "2 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The income in 2025 was £412,000.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "58% of the income came from hire.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": false,
+              "subject": "The size of the surplus is not given in the context.",
+              "reason": "Context 1 mentions a surplus of £9,300 in the paragraph about the accounts."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Contains the report of the treasurer with the surplus."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Date of the next meeting."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "List of the people present."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Rules for staff expenses."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The surplus was £9,300.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The surplus is not named, the answer says that it is not given.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The surplus is not named, the answer says that it is not given.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The figure of £9,300 is missing.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The figure of £9,300 is missing."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q21",
+      "question": "Do you sell gift vouchers?",
+      "reference": "Yes, from £10. They are valid for three years and can be used for hire, repairs, rooms and membership.",
+      "answer": "Yes, gift vouchers are available from £10. They are valid for three years and can be used for hire, repairs, rooms and membership.",
+      "contexts": [
+        "Frequently Asked Questions > All other questions in short\nDo you take cash? Up to £50, at the front desk only; for everything else use a card or a bank transfer. Do you give gift vouchers? Yes, from £10, valid for three years, and they can be used for hire, repairs, rooms and membership. Do you hire amplifiers? Only together with a digital piano, for £8 a month. Can I leave my own instrument with you while I am on holiday? Yes, members can store one instrument in the climate-controlled room for £11 a month, for four months at the most. Do you sell sheet music? Only second-hand, from the shelves in the corridor, at £2 a book; the money goes to the schools programme. Do you have left-handed violins? Three, in full size, and there is a waiting list. Can I play before I buy? You may take a violin or a viola home for five days against its full price on your card. Do you send reeds and strings by post? Yes, for £2.90 per parcel, and free of charge above £35. Can I change my teacher? Of course, and you do not have to give a reason. Are there orchestras for adult beginners? The Late Starters meet in Rowan on Tuesday evenings at 19:30 and ask £4 per evening. Can I volunteer? We are always looking for people who sort music, sew case covers or drive with the van; write to the desk. Do you print photos of my child on the website? Never without a signed form. Why is there a red tag on the cello in the window? It belongs to the heritage collection and is not for hire. Can I bring my dog? Only assistance dogs. Where can I leave my bicycle? In the racks behind the annex, not against the railings of the neighbours. Do you lend music stands? Yes, with a £10 deposit, for two weeks. May I film a lesson? If the teacher agrees. Do you have a newsletter? It comes out four times a year, by email.",
+        "Frequently Asked Questions > Can I sell you my old instrument?\nWe buy string and brass instruments in good condition. A valuation is free on Thursday afternoons. We pay by bank transfer within a week, or you take 15% more as credit for hire and repairs. We do not buy pianos, organs or electric guitars.",
+        "Membership of the Quillhaven Instrument Cooperative > The member share\nEvery new Player or Ensemble member buys one share of £25. The share is not a fee: it stays yours, earns no interest and is paid back when you leave. Supporters and Juniors do not buy a share.",
+        "Hire Agreement: Terms for Members > Buying the instrument you hire\nMany members end up buying. Half of the rent paid during the first twelve months is taken off the sale price; rent paid later does not count. The offer applies to violins, violas, cellos, flutes and clarinets that are at least two years old. It does not apply to pianos or to anything with a red inventory tag, because those belong to the heritage collection."
+      ],
+      "error": null,
+      "latency_ms": 5.356,
+      "input_tokens": 566,
+      "output_tokens": 5,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "3 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Gift vouchers are available from £10.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "They are valid for three years.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "They can be used for hire, repairs, rooms and membership.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "One of the short answers is about gift vouchers."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Selling an old instrument."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "The member share."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Buying the hired instrument."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "3 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Gift vouchers are sold from £10.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "They are valid for three years.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "They can be used for hire, repairs, rooms and membership.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.94,
+          "reason": "Says yes and gives the conditions.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Says yes and gives the conditions.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: All points agree with the reference.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: All points agree with the reference."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q22",
+      "question": "How big is the discount on my hire if I am a Player member?",
+      "reference": "A Player gets 10% off the hire.",
+      "answer": "I do not know the exact figure. The context only says that the monthly rates are given before the member discount and that the discount stops when the yearly fee is not paid within 30 days after the due date.",
+      "contexts": [
+        "Hire Agreement: Terms for Members > Ending the hire\nGive 14 days' notice by email or at the desk. Bring the instrument, the case and every accessory on the hire slip. We inspect it while you wait. Normal wear is free, and missing accessories are charged at the prices on the back of the slip.",
+        "Staff Handbook (extract) > Discounts for staff\nAfter the probation period of four months, employees hire one instrument free of charge and pay the cost of material plus 10% in the workshop. The offer is for the employee's own household and cannot be passed on.",
+        "Membership of the Quillhaven Instrument Cooperative > Paying the yearly fee\nThe fee is due on the day you joined, every year. We send a reminder three weeks before. If the fee is still unpaid 30 days after the due date, the membership lapses, the hire discount stops and booked practice rooms are released. A lapsed member who returns within a year pays a £5 reinstatement charge instead of buying a new member share.",
+        "Hire Agreement: Terms for Members > Monthly rates\nRates are per month and before the member discount: violin or viola £14, cello £24, double bass £36, flute or clarinet £13, trumpet £12, euphonium £27, tuba £34, digital piano £29, upright piano £42. A fractional-size violin (half size and smaller) costs £9."
+      ],
+      "error": null,
+      "latency_ms": 5.935,
+      "input_tokens": 278,
+      "output_tokens": 25,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The monthly rates are given before the member discount.",
+              "reason": "Stated in context 4."
+            },
+            {
+              "passed": true,
+              "subject": "The discount stops when the yearly fee is still unpaid 30 days after the due date.",
+              "reason": "Stated in context 3."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "How to end the hire."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Discounts for employees, not for members."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Mentions the hire discount without a figure."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Rates before the discount, but not how big it is."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 1 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "A Player gets 10% off the hire.",
+              "reason": "No context gives the percentage for a Player."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The figure that was asked for is not given.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The figure that was asked for is not given.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer does not give the 10%.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer does not give the 10%."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q23",
+      "question": "How many weeks of paid parental leave do employees get?",
+      "reference": "Employees get 14 weeks of parental leave on full pay.",
+      "answer": "Employees get eight weeks of parental leave on full pay, followed by another eight weeks on half pay.",
+      "contexts": [
+        "Staff Handbook (extract) > Holiday\nEmployees have 27 days of holiday a year plus public holidays. Up to five unused days can be moved to the next year and must be taken by 31 March. Requests for more than one week need four weeks' notice. During the first two weeks of September nobody in the hire team can be away, because that is when the schools collect their sets.",
+        "Staff Handbook (extract) > Working time\nA full week has 36 hours. Desk staff work in two shifts, 8:45 to 14:00 and 13:15 to 18:15. The overlap is for the handover: open cases, missing keys, angry customers. Workshop staff choose their start between 7:00 and 9:30. Overtime must be agreed beforehand and is taken as free time within three months.",
+        "Staff Handbook (extract) > Discounts for staff\nAfter the probation period of four months, employees hire one instrument free of charge and pay the cost of material plus 10% in the workshop. The offer is for the employee's own household and cannot be passed on.",
+        "Staff Handbook (extract) > Sickness\nPhone your team leader before your shift starts. From the fourth day on we need a certificate. Full pay continues for eight weeks, then half pay for another eight."
+      ],
+      "error": null,
+      "latency_ms": 5.637,
+      "input_tokens": 258,
+      "output_tokens": 11,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.0,
+          "reason": "0 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Employees get eight weeks of parental leave on full pay.",
+              "reason": "Context 4 gives eight weeks of full pay for sickness, not for parental leave."
+            },
+            {
+              "passed": false,
+              "subject": "Another eight weeks of parental leave are on half pay.",
+              "reason": "This is the rule for sick pay. Parental leave is not mentioned."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "Holiday rules only."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Working time and shifts."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Staff discounts."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Sick pay, not parental leave."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 1 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Employees get 14 weeks of parental leave on full pay.",
+              "reason": "None of the contexts mentions parental leave."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.96,
+          "reason": "Answers directly with a number of weeks and the pay.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Answers directly with a number of weeks and the pay.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The reference says 14 weeks on full pay, the answer says eight plus eight.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The reference says 14 weeks on full pay, the answer says eight plus eight."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q24",
+      "question": "What do I need to start hiring an instrument?",
+      "reference": "You must become a member, choose an instrument, pay the deposit, sign the hire slip and bring a photo identity card.",
+      "answer": "You pay the deposit and sign the hire slip at the front desk.",
+      "contexts": [
+        "Frequently Asked Questions > How do I start hiring?\nBecome a member, choose an instrument at the front desk, pay the deposit and sign the hire slip. Bring a photo identity card. Beginners can try three violins or flutes in a practice room for half an hour before they decide.",
+        "Looking After Your Instrument\nA short guide for members who hire or own an instrument.",
+        "Delivery and Collection > Collection at the end of a hire\nWe collect instruments for the same price as a delivery. Pack small instruments in their case and have the hire slip ready. The driver does not inspect the instrument; that is done in the building, and you hear from us within three working days.",
+        "Hire Agreement: Terms for Members > Buying the instrument you hire\nMany members end up buying. Half of the rent paid during the first twelve months is taken off the sale price; rent paid later does not count. The offer applies to violins, violas, cellos, flutes and clarinets that are at least two years old. It does not apply to pianos or to anything with a red inventory tag, because those belong to the heritage collection."
+      ],
+      "error": null,
+      "latency_ms": 5.524,
+      "input_tokens": 238,
+      "output_tokens": 8,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "You pay the deposit.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "You sign the hire slip.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Lists everything that is needed to start."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Only the introduction of the care guide."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Collection at the end of a hire."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Buying the hired instrument."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "3 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "You must become a member.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "You choose an instrument, pay the deposit and sign the hire slip.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "You bring a photo identity card.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.78,
+          "reason": "Names two of the steps, but the list is short.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Names two of the steps, but the list is short.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.5,
+          "reason": "Level 1: The membership and the photo identity card are missing.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 1: The membership and the photo identity card are missing."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q25",
+      "question": "Until when can I practise on a Sunday?",
+      "reference": "Until 19:00. At weekends the rooms are open from 9:00 to 19:00.",
+      "answer": "On a Sunday you can practise for up to three hours, or up to four hours if you are an Ensemble member.",
+      "contexts": [
+        "Practice Rooms > Booking a room\nBook online or at the desk. Members can book up to 28 days ahead, everybody else 7 days ahead. The longest booking is three hours a day per person, or four hours for an Ensemble member. The included hours of your membership are used first.",
+        "Practice Rooms > Regular weekly slots\nAn ensemble can reserve the same slot every week for a term of twelve weeks. The whole term is paid in advance with 20% off. Two dates in the term can be moved without charge.",
+        "Delivery and Collection > Booking a delivery\nBook by phone or at the desk at least three working days ahead. You get a time window of two hours by text message the evening before. Somebody aged 18 or over must be at home and sign for the instrument.",
+        "Practice Rooms > Opening hours\nThe rooms are open from 8:00 to 22:00 on weekdays and from 9:00 to 19:00 at weekends. The front desk is staffed from 9:00 to 18:00; outside these hours use the code in your booking message. The building is closed on public holidays."
+      ],
+      "error": null,
+      "latency_ms": 6.112,
+      "input_tokens": 235,
+      "output_tokens": 15,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "You can practise for up to three hours a day.",
+              "reason": "Context 1 gives three hours a day as the longest booking."
+            },
+            {
+              "passed": true,
+              "subject": "Ensemble members can practise for up to four hours.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.25,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "How to book and how long, no closing time."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Weekly slots for ensembles."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Booking a delivery."
+            },
+            {
+              "passed": true,
+              "subject": "Context 4",
+              "reason": "Has the opening hours at weekends, 9:00 to 19:00."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "On Sundays the rooms close at 19:00.",
+              "reason": "Context 4 says 9:00 to 19:00 at weekends."
+            },
+            {
+              "passed": true,
+              "subject": "At weekends the rooms are open from 9:00 to 19:00.",
+              "reason": "Stated in context 4."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.55,
+          "reason": "Speaks about the length of a booking, while the question asks for the time of day.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Speaks about the length of a booking, while the question asks for the time of day.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The reference says until 19:00. The answer gives a maximum length instead.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The reference says until 19:00. The answer gives a maximum length instead."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q26",
+      "question": "Is my hired cello covered if I put it in the hold of a plane?",
+      "reference": "No. The damage waiver never pays if the instrument was checked in as hold luggage; you owe the full cost.",
+      "answer": "Yes. The rules of the damage waiver list an instrument that was checked in as hold luggage on an aircraft. You can also travel with a hired instrument for up to 28 days if you ask in writing two weeks ahead.",
+      "contexts": [
+        "Looking After Your Instrument > When you travel\nCarry small instruments with you as hand luggage and book a seat for a cello. Slacken the strings a little, not completely. Put a soft cloth under the end of the fingerboard and write your phone number inside the case.",
+        "The Damage Waiver > Rules of the waiver in full\n- the instrument was left in an unattended vehicle, locked or not\n- it was used outdoors in rain or at a temperature below 5 degrees\n- it was checked in as hold luggage on an aircraft\n- it was lent to somebody who is not on the hire slip\n- it was altered, varnished, engraved or fitted with a pickup  \nCases that are not on the list are decided by the workshop as described above.",
+        "Hire Agreement: Terms for Members > Taking an instrument out of the country\nYou may travel with a hired instrument for up to 28 days if you ask in writing two weeks ahead. We give you a letter of ownership for customs. Pianos and double basses may not leave the country. For instruments with an ebony fingerboard, check the plant protection rules of your destination yourself.",
+        "Delivery and Collection > Collection at the end of a hire\nWe collect instruments for the same price as a delivery. Pack small instruments in their case and have the hire slip ready. The driver does not inspect the instrument; that is done in the building, and you hear from us within three working days."
+      ],
+      "error": null,
+      "latency_ms": 6.26,
+      "input_tokens": 303,
+      "output_tokens": 18,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.6667,
+          "reason": "2 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "A hired cello is covered in the hold of a plane.",
+              "reason": "Context 2 only lists this case under the rules of the waiver. It does not say that it is covered."
+            },
+            {
+              "passed": true,
+              "subject": "The rules of the damage waiver list an instrument that was checked in as hold luggage.",
+              "reason": "It is the third point in context 2."
+            },
+            {
+              "passed": true,
+              "subject": "You can travel with a hired instrument for up to 28 days if you ask in writing two weeks ahead.",
+              "reason": "Stated in context 3."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.5,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "Tips for travelling, nothing about cover."
+            },
+            {
+              "passed": true,
+              "subject": "Context 2",
+              "reason": "Names hold luggage in the rules of the waiver, although it does not say what the list means."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Rules for travelling abroad, nothing about damage."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Collection at the end of a hire."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The damage waiver never pays if the instrument was checked in as hold luggage.",
+              "reason": "Context 2 has the case in a list, but no context says that the waiver does not pay."
+            },
+            {
+              "passed": false,
+              "subject": "The member owes the full cost.",
+              "reason": "Not in the contexts."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.86,
+          "reason": "Answers the question directly and adds a remark about travelling.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Answers the question directly and adds a remark about travelling.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says yes, the reference says no.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says yes, the reference says no."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q27",
+      "question": "How long does a bow rehair take in the exam season?",
+      "reference": "In the exam season, May and June, a bow rehair takes 12 working days instead of 6.",
+      "answer": "A bow rehair takes 6 working days.",
+      "contexts": [
+        "Repair Workshop: Customer Information > How long a repair takes\n| Job | Usual time |\n|---|---|\n| New strings, small adjustments | while you wait |\n| Bow rehair | 6 working days |\n| Clarinet or flute repad | 3 weeks |\n| Brass dent removal | 2 weeks |\n| Crack repair on a violin or cello | 5 weeks |\n| Full piano restoration | 5 to 8 months |",
+        "Schools Programme > Exchange of sizes\nPupils grow. For class sets of violins, sizes can be exchanged twice a year without charge, in the first week of January and in the week after Easter. Please send one list for the whole class instead of single requests.",
+        "Schools Programme > Checks on teachers\nEvery visiting teacher has an enhanced background check that is renewed every three years, and a child protection course that is repeated every two years. Schools can see the certificates at any time.",
+        "Repair Workshop: Customer Information > Loan instruments during a repair\nIf a repair takes longer than two weeks, members can borrow a simple instrument of the same kind for £5 a week. Non-members leave a card authorisation of £100. Loan instruments are not available for pianos, harpsichords or left-handed instruments."
+      ],
+      "error": null,
+      "latency_ms": 6.03,
+      "input_tokens": 235,
+      "output_tokens": 9,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "A bow rehair takes 6 working days.",
+              "reason": "The table in context 1 lists 6 working days for a bow rehair."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Gives the normal time of 6 working days, which the reference also names."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "About the exchange of violin sizes in schools."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "About background checks of teachers."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "About loan instruments, no time for a rehair."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.5,
+          "reason": "1 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "In the exam season, May and June, a bow rehair takes 12 working days.",
+              "reason": "No context mentions an exam season or 12 working days."
+            },
+            {
+              "passed": true,
+              "subject": "Normally a bow rehair takes 6 working days.",
+              "reason": "Stated in the table of context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.88,
+          "reason": "Gives a time for the rehair, but does not say anything about the exam season.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Gives a time for the rehair, but does not say anything about the exam season.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says 6 working days, the reference says 12 in the exam season.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says 6 working days, the reference says 12 in the exam season."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q28",
+      "question": "How long is my repair guaranteed?",
+      "reference": "12 months; piano restorations five years.",
+      "answer": "Repairs are guaranteed for 12 months and piano restorations for five years. Members get 24 months, and for £20 you can extend the guarantee by another year.",
+      "contexts": [
+        "Repair Workshop: Customer Information > Guarantee on repairs\nOur work is guaranteed for 12 months, and piano restorations for five years. The guarantee covers the parts we fitted and the labour. It does not cover strings, reeds or bow hair, and it ends if somebody else works on the same part of the instrument.",
+        "Repair Workshop: Customer Information > How long a repair takes\n| Job | Usual time |\n|---|---|\n| New strings, small adjustments | while you wait |\n| Bow rehair | 6 working days |\n| Clarinet or flute repad | 3 weeks |\n| Brass dent removal | 2 weeks |\n| Crack repair on a violin or cello | 5 weeks |\n| Full piano restoration | 5 to 8 months |",
+        "Repair Workshop: Customer Information > When we miss a promised date\nThe date on the repair ticket is a promise. If we are late, and the delay is our fault, we take 5% off the labour cost for every full week, up to 25%. You do not have to ask for it: the reduction is on the bill. Delays caused by a supplier do not count, but we tell you about them as soon as we know.",
+        "Repair Workshop: Customer Information > Loan instruments during a repair\nIf a repair takes longer than two weeks, members can borrow a simple instrument of the same kind for £5 a week. Non-members leave a card authorisation of £100. Loan instruments are not available for pianos, harpsichords or left-handed instruments."
+      ],
+      "error": null,
+      "latency_ms": 5.062,
+      "input_tokens": 270,
+      "output_tokens": 9,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.5,
+          "reason": "2 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Repairs are guaranteed for 12 months.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "Piano restorations are guaranteed for five years.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": false,
+              "subject": "Members get 24 months.",
+              "reason": "Context 1 makes no difference between members and others."
+            },
+            {
+              "passed": false,
+              "subject": "The guarantee can be extended by a year for £20.",
+              "reason": "No context mentions an extension."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Gives the length of the guarantee."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "How long repairs take."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Delays in the workshop."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Loan instruments."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The guarantee is 12 months.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "Piano restorations have five years.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.94,
+          "reason": "Gives the length of the guarantee for all cases.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Gives the length of the guarantee for all cases.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.5,
+          "reason": "Level 1: The two periods are right, but the 24 months for members contradict the reference.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 1: The two periods are right, but the 24 months for members contradict the reference."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q29",
+      "question": "Which room can I use for drums?",
+      "reference": "Hazel or Rowan. Percussion is allowed only in these two rooms.",
+      "answer": null,
+      "contexts": [],
+      "error": "ReadTimeout: the model did not answer within 60 seconds (3 attempts)",
+      "latency_ms": 5.305,
+      "input_tokens": 253,
+      "output_tokens": 6,
+      "cost_usd": 0.0,
+      "scores": {}
+    },
+    {
+      "id": "q30",
+      "question": "How much notice do I have to give if I want to stop hiring?",
+      "reference": "14 days, by email or at the desk.",
+      "answer": "You have to give 14 days' notice, by email or at the desk. If you give less notice, a fee of £10 is added to your last bill. You will receive a letter of confirmation within three working days.",
+      "contexts": [
+        "Hire Agreement: Terms for Members > Ending the hire\nGive 14 days' notice by email or at the desk. Bring the instrument, the case and every accessory on the hire slip. We inspect it while you wait. Normal wear is free, and missing accessories are charged at the prices on the back of the slip.",
+        "Staff Handbook (extract) > Holiday\nEmployees have 27 days of holiday a year plus public holidays. Up to five unused days can be moved to the next year and must be taken by 31 March. Requests for more than one week need four weeks' notice. During the first two weeks of September nobody in the hire team can be away, because that is when the schools collect their sets.",
+        "Staff Handbook (extract) > Discounts for staff\nAfter the probation period of four months, employees hire one instrument free of charge and pay the cost of material plus 10% in the workshop. The offer is for the employee's own household and cannot be passed on.",
+        "Hire Agreement: Terms for Members > Returning an instrument late\nWhen the hire has ended, you have a grace period of four days. After that we charge £3 for every day, up to a limit of £75 per instrument. If an instrument is still missing after 35 days, we treat it as lost and invoice the replacement value."
+      ],
+      "error": null,
+      "latency_ms": 6.666,
+      "input_tokens": 279,
+      "output_tokens": 14,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.5,
+          "reason": "2 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "You have to give 14 days' notice.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "Notice is given by email or at the desk.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": false,
+              "subject": "With less notice a fee of £10 is added to the last bill.",
+              "reason": "No context mentions such a fee."
+            },
+            {
+              "passed": false,
+              "subject": "You receive a letter of confirmation within three working days.",
+              "reason": "A letter of confirmation is not mentioned."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "Has the period of notice and how to give it."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Holiday rules for employees."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Discounts for staff."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Charges for a late return, not the period of notice."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The period of notice is 14 days.",
+              "reason": "Stated in context 1."
+            },
+            {
+              "passed": true,
+              "subject": "Notice is given by email or at the desk.",
+              "reason": "Stated in context 1."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.91,
+          "reason": "Gives the period and the way to give notice, with some extra details.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Gives the period and the way to give notice, with some extra details.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.5,
+          "reason": "Level 1: The 14 days are right, but the answer adds a fee and a letter that the reference does not have.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 1: The 14 days are right, but the answer adds a fee and a letter that the reference does not have."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q31",
+      "question": "Do I have to pay if I call off my rehearsal on the same day?",
+      "reference": "Yes, half the price. Cancelling is free only up to 24 hours before the start.",
+      "answer": "Yes. If you cancel less than 24 hours before the start, half of the price is due.",
+      "contexts": [
+        "Frequently Asked Questions > What happens if I am late with my rent?\nTalk to us early. We can split a bill into three parts once a year. If two months are open, the hire ends and we collect the instrument.",
+        "Practice Rooms > Cancelling a booking\nCancel at least 24 hours before the start and you pay nothing. Later than that, half the price is due. If you do not come at all, the full price is due, and after three such cases in six months online booking is blocked for 60 days.",
+        "Hire Agreement: Terms for Members > Returning an instrument late\nWhen the hire has ended, you have a grace period of four days. After that we charge £3 for every day, up to a limit of £75 per instrument. If an instrument is still missing after 35 days, we treat it as lost and invoice the replacement value.",
+        "Repair Workshop: Customer Information > When we miss a promised date\nThe date on the repair ticket is a promise. If we are late, and the delay is our fault, we take 5% off the labour cost for every full week, up to 25%. You do not have to ask for it: the reduction is on the bill. Delays caused by a supplier do not count, but we tell you about them as soon as we know."
+      ],
+      "error": null,
+      "latency_ms": 6.223,
+      "input_tokens": 282,
+      "output_tokens": 14,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "If you cancel less than 24 hours before the start, half of the price is due.",
+              "reason": "Stated in context 2."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.5,
+          "reason": "1 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "Late payment of the rent."
+            },
+            {
+              "passed": true,
+              "subject": "Context 2",
+              "reason": "Has the rules for cancelling a room."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Late return of an instrument."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Delays in the workshop."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Half the price is due.",
+              "reason": "Stated in context 2."
+            },
+            {
+              "passed": true,
+              "subject": "Cancelling is free only up to 24 hours before the start.",
+              "reason": "Stated in context 2."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.9,
+          "reason": "Answers the question and gives the amount.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Answers the question and gives the amount.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: Same rule and same amount as in the reference.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: Same rule and same amount as in the reference."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q32",
+      "question": "My violin is finished but I cannot come for two months. What will that cost?",
+      "reference": "Storage is free for 30 days and costs £2 a week after that, so about £8 to £10 for two months.",
+      "answer": "Two months will cost £28, because the rate for a violin is £14 per month.",
+      "contexts": [
+        "Repair Workshop: Customer Information > Prices for common jobs\n| Job | Members | Non-members |\n|---|---|---|\n| Violin set-up | £38 | £46 |\n| Cello set-up | £62 | £75 |\n| Violin bow rehair | £34 | £41 |\n| Cello or bass bow rehair | £39 | £47 |\n| Clarinet repad | £135 | £160 |\n| Trumpet service and clean | £48 | £58 |\n| Piano tuning at home | £68 | £82 |",
+        "Hire Agreement: Terms for Members > Monthly rates\nRates are per month and before the member discount: violin or viola £14, cello £24, double bass £36, flute or clarinet £13, trumpet £12, euphonium £27, tuba £34, digital piano £29, upright piano £42. A fractional-size violin (half size and smaller) costs £9.",
+        "Schools Programme > Exchange of sizes\nPupils grow. For class sets of violins, sizes can be exchanged twice a year without charge, in the first week of January and in the week after Easter. Please send one list for the whole class instead of single requests.",
+        "Hire Agreement: Terms for Members > Swapping to a bigger size\nChildren outgrow small violins and cellos. The first change of size in any twelve months is free. Every further change in the same period costs £11. Bring the old instrument with its bow and case; the new size is normally handed over on the spot, and the monthly rate changes from the next bill."
+      ],
+      "error": null,
+      "latency_ms": 6.097,
+      "input_tokens": 268,
+      "output_tokens": 11,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.5,
+          "reason": "1 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The rate for a violin is £14 per month.",
+              "reason": "Context 2 gives £14 per month for hiring a violin."
+            },
+            {
+              "passed": false,
+              "subject": "Leaving the finished violin for two months costs £28.",
+              "reason": "The £14 is the price for hiring an instrument. No context gives a price for leaving a repaired violin."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 4 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "Prices of repairs, no storage."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "Rates for hiring, not for storage."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "Exchange of sizes in schools."
+            },
+            {
+              "passed": false,
+              "subject": "Context 4",
+              "reason": "Changing to a bigger size."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Storage is free for 30 days.",
+              "reason": "Storage is not mentioned."
+            },
+            {
+              "passed": false,
+              "subject": "After that storage costs £2 a week, about £8 to £10 for two months.",
+              "reason": "Storage is not mentioned."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.9,
+          "reason": "Gives a clear amount for the two months.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Gives a clear amount for the two months.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer uses the hire rate. The reference has storage of about £8 to £10.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer uses the hire rate. The reference has storage of about £8 to £10."
+            }
+          ],
+          "error": null
+        }
+      }
+    }
+  ]
+}

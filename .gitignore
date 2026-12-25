@@ -224,3 +224,6 @@ __marimo__/
 
 # ragscope run output
 runs/
+examples/faults/*/run/diagnosis.json
+examples/faults/*/run/suggestions.yaml
+examples/faults/*/run/report.*

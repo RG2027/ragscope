@@ -19,7 +19,13 @@ class GoldenItem(BaseModel):
     question: Text
     reference: Text
     sources: list[str] = Field(default_factory=list)
-    evidence: str | None = None  # the sentence that proves the reference, for people who review the dataset
+    # The sentence that proves the reference, copied from the document, or several of them. It helps people
+    # who review the dataset, and `ragscope diagnose` uses it to follow the fact through the pipeline.
+    evidence: str | list[str] | None = None
+
+    @property
+    def quotes(self) -> list[str]:
+        return [self.evidence] if isinstance(self.evidence, str) else self.evidence or []
 
 
 class Dataset(BaseModel):

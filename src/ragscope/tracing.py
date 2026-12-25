@@ -12,6 +12,8 @@ from time import perf_counter
 
 from pydantic import BaseModel, Field, PrivateAttr
 
+from ragscope.types import Chunk
+
 MODEL_CALLS = {"llm", "embedding"}
 
 
@@ -27,6 +29,7 @@ class Span(BaseModel):
     output_tokens: int | None = None
     cost_usd: float | None = None
     error: str | None = None
+    found: list[Chunk] | None = None  # of a search, best first; `ragscope diagnose` reads the ranks
 
 
 class Trace(BaseModel):

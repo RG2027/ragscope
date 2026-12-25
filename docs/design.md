@@ -1,7 +1,8 @@
 # ragscope design
 
-Status: approved on 2026-12-25. Phases 1 to 6 are built, except for the README results. No run with
-real models and no upload to the real LangSmith has been made yet.
+Status: approved on 2026-12-25. Phases 1 to 7 are built, except for the README results. One run with real models was
+made on 2026-12-25. `ragscope diagnose --try` has only been tested with fake models, and no upload to the real
+LangSmith has been made yet.
 
 ## Goal
 
@@ -37,6 +38,20 @@ pipeline: chunker, retriever, optional re-ranker, LLM.
 
 `ragscope benchmark` does steps 1 to 6 for the config and for each of its variants, then writes one comparison.
 
+## Flow of a diagnosis
+
+`ragscope diagnose <run folder>` works on a saved run:
+
+1. **Diagnose.** Split the documents again with the same chunker. For every weak question, follow the needed text: is it
+   in the documents, in one chunk, in the search results, among the first `top_k`, in the contexts? The first step that
+   loses it is the cause. If nothing was lost, the answer is to blame, and the saved verdicts of the judge say how.
+2. **Suggest.** Group the causes and list changes that fit. Repeat the search with every change that is free to check, and
+   leave out the changes that help nobody.
+3. **Prove**, only with `--try`: show calls and cost, ask, run the changes with the benchmark code and compare every
+   question with the base run.
+4. **Report.** Write `diagnosis.json` and `suggestions.yaml` next to the run, and write its reports again with a
+   "Diagnosis" section.
+
 ## Modules
 
 | File | Job |
@@ -54,7 +69,11 @@ pipeline: chunker, retriever, optional re-ranker, LLM.
 | `generate.py` | Write test questions from documents |
 | `scoring.py` | Score all answers in parallel |
 | `runner.py` | Run a config, save the result, load saved runs |
-| `benchmark.py` | Run a config in several variants |
+| `benchmark.py` | Run a config in several variants, within a budget |
+| `evidence.py` | Find a quote or a statement in the documents |
+| `diagnose.py` | Name the cause of every weak question, with its evidence |
+| `suggest.py` | List changes for each cause, and check them with a repeated search |
+| `prove.py` | Plan, run and compare the suggested changes |
 | `report.py`, `templates/` | Compare runs in HTML and Markdown |
 | `gate.py` | Thresholds and baseline |
 | `cli.py` | `ragscope` command |
@@ -92,6 +111,24 @@ pipeline: chunker, retriever, optional re-ranker, LLM.
 - **A benchmark checks every variant before the first model call**, so a typo in the last one costs nothing. A variant
   that fails later does not lose the results of the others.
 - **Benchmark runs do not count for the gate.** It looks only at runs made with `ragscope run`.
+- **A diagnosis calls no model that costs money.** It uses the saved run, the documents and the local search. The price:
+  meaning is compared by words, so a fact that is written very differently ends as "unclear". An `evidence` quote in the
+  golden dataset solves that.
+- **"Unclear" is a cause.** A wrong cause sends the user in the wrong direction, so weak evidence is never sold as a
+  finding, and every other cause is marked as `sure` or `likely`.
+- **The run saves the first 20 search results**, not only `top_k`. Without them, "not found" and "ranked too low" look the
+  same.
+- **For the user's own pipeline, only the answer and the contexts are known.** Everything before that stays "unclear".
+- **`--try` tests one change at a time.** A mix of changes could win without showing which one helped.
+- **`--try` uses the saved run as the base**, so nobody pays for it twice. It runs again only if the judge or the documents
+  are not the same any more.
+- **The cost limit is checked before every run, with the expected cost.** If the finished runs were more expensive than
+  expected, the next one is expected to be, too. A run that has started is not stopped, so the last one can go over
+  the limit.
+- **A result can be luck.** The warning about small differences comes from a sign test on the fixed and the worse
+  questions, corrected for the number of changes that were tried.
+- **The accuracy was measured on planted faults**, half of them written by an agent that did not know the rules. The mistakes
+  are listed in [examples/faults](../examples/faults/README.md).
 - **BM25 is written out here.** The formula is short, and in `rank-bm25` a word that appears in exactly half of the
   chunks gets weight 0, so those chunks look like no match. That happens easily with small document sets.
 - **Hybrid search merges ranks, not scores** (Reciprocal Rank Fusion), because the two scores have different scales.
@@ -123,3 +160,4 @@ fastembed 0.10.0.
 4. **Judge and synthetic data:** rubric checks with reasons, test sets from the user's own documents.
 5. **LangSmith and API:** LangSmith tracing, FastAPI service.
 6. **Open source:** full docs, templates, code of conduct, good first issues, README results from a real run.
+7. **Diagnose:** cause of every weak question, suggested changes, `--try`, and a section in the reports.

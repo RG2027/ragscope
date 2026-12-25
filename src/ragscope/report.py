@@ -8,30 +8,38 @@ from typing import Any
 
 from jinja2 import Environment, PackageLoader
 
+from ragscope.diagnose import MEANINGS, TITLES, Cause, Comparison, Diagnosis, DiagnosisResult
 from ragscope.runner import ItemResult, RunRecord
 
 MARKDOWN_QUESTIONS = 10  # the HTML report always shows all of them
+# What the RAGAS scores mean, for readers who have never seen them.
+METRICS = {
+    "faithfulness": "Does the text that the model got support the answer?",
+    "answer_relevancy": "Does the answer address the question?",
+    "context_precision": "Did the useful text come first?",
+    "context_recall": "Did the model get all the text it needs?",
+}
 
 
-def render_html(runs: list[RunRecord]) -> str:
-    return _render("report.html", runs)
+def render_html(runs: list[RunRecord], diagnosis: DiagnosisResult | None = None) -> str:
+    return _render("report.html", runs, diagnosis)
 
 
-def render_markdown(runs: list[RunRecord]) -> str:
-    return _render("report.md", runs)
+def render_markdown(runs: list[RunRecord], diagnosis: DiagnosisResult | None = None) -> str:
+    return _render("report.md", runs, diagnosis)
 
 
-def write_reports(runs: list[RunRecord], stem: Path) -> list[Path]:
-    """Write `<stem>.md` and `<stem>.html`."""
+def write_reports(runs: list[RunRecord], stem: Path, diagnosis: DiagnosisResult | None = None) -> list[Path]:
+    """Write `<stem>.md` and `<stem>.html`. The diagnosis belongs to the first run."""
     stem.parent.mkdir(parents=True, exist_ok=True)
     files = []
     for suffix, render in ((".md", render_markdown), (".html", render_html)):
         files.append(stem.with_name(stem.name + suffix))
-        files[-1].write_text(render(runs), encoding="utf-8")
+        files[-1].write_text(render(runs, diagnosis), encoding="utf-8")
     return files
 
 
-def _render(template: str, runs: list[RunRecord]) -> str:
+def _render(template: str, runs: list[RunRecord], diagnosis: DiagnosisResult | None) -> str:
     labels = _labels(runs)
     metrics = list(dict.fromkeys(name for run in runs for name in run.scores))
     return _environment.get_template(template).render(
@@ -42,6 +50,11 @@ def _render(template: str, runs: list[RunRecord]) -> str:
         settings=_settings(runs),
         warnings=_warnings(runs, labels),
         questions=_questions(runs, labels),
+        diagnosis=diagnosis,
+        weak=[_weak_question(found, diagnosis, runs[0]) for found in diagnosis.weak] if diagnosis else [],
+        titles=TITLES,
+        meanings=MEANINGS,
+        trial_lines=trial_lines,
         limit=MARKDOWN_QUESTIONS,
     )
 
@@ -155,6 +168,65 @@ def _questions(runs: list[RunRecord], labels: list[str]) -> list[dict]:
 
     ordered = sorted(by_id.values(), key=lowest)
     return [{"first": entries[0][1], "results": entries} for entries in ordered]
+
+
+def _weak_question(found: Diagnosis, result: DiagnosisResult, run: RunRecord) -> dict:
+    """What the Diagnosis section shows about one question."""
+    questions = {name: rubric.get("question", "") for name, rubric in run.config.get("rubrics", {}).items()}
+    return {
+        "found": found,
+        "sure": "" if found.cause == Cause.UNCLEAR else "sure" if found.certain else "likely",
+        "scores": [
+            {
+                "name": name,
+                "value": f"{score.value:.2f}",
+                "meaning": METRICS.get(name) or questions.get(name, ""),
+                "reasons": list(dict.fromkeys(score.reasons)),
+            }
+            for name, score in found.scores.items()
+        ],
+        "fix": _fix(found, result),
+    }
+
+
+def _fix(found: Diagnosis, result: DiagnosisResult) -> str:
+    """The best known change for this one question. A real run says more than a repeated search."""
+    if trial := result.trial:
+        helped = [variant for variant in trial.variants if found.id in variant.fixed]
+        if helped:
+            best = next((variant for variant in helped if variant.name == trial.winner), helped[0])
+            return f"{best.change}. In the test, this fixed the question."
+    group = next((group for group in result.groups if group.cause == found.cause), None)
+    if group is None or not group.suggestions:
+        return group.advice if group else ""
+    for suggestion in group.suggestions:
+        if suggestion.check is None or found.id in suggestion.check.fixes:
+            return suggestion.change
+    return "None of the checked changes brings the needed text to the model for this question."
+
+
+def trial_lines(variant: Comparison) -> list[tuple[str, str]]:
+    """What one tried change did, next to the base run."""
+    moved = [
+        f"{word} {len(ids)}" + (f" ({', '.join(ids)})" if ids else "")
+        for word, ids in (("fixed", variant.fixed), ("got worse", variant.worse))
+    ]
+    scores = [
+        f"{name} {_pair(pair, '{:.2f}'.format)}"
+        for name, pair in variant.scores.items()
+        if None in pair or abs(pair[1] - pair[0]) >= 0.005
+    ]
+    cost = f"{_pair(variant.cost_per_question, '${:.5f}'.format)} per question, without the judge"
+    return [
+        ("Questions", f"{', '.join(moved)}; {variant.weak} are weak now"),
+        ("Averages", ", ".join(scores) or "no change"),
+        ("Cost", "free" if variant.cost_per_question == (0, 0) else cost),
+        ("Latency", f"{_pair(variant.latency_p50_ms, _milliseconds)} ms (median)"),
+    ]
+
+
+def _pair(pair: tuple[float | None, float | None], form: Callable[[float], str]) -> str:
+    return " -> ".join("unknown" if value is None else form(value) for value in pair)
 
 
 def _markdown_text(value: str) -> str:

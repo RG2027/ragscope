@@ -1,0 +1,104 @@
+<h2>Diagnosis</h2>
+{% if not diagnosis.weak %}
+<p>No weak questions: no score is below {{ diagnosis.weak_below }}, and every question has an answer.</p>
+{% else %}
+<p><b>{{ diagnosis.weak | length }} of {{ diagnosis.questions }} questions {{ 'is' if diagnosis.weak | length == 1 else 'are' }} weak:</b> a score is below {{ diagnosis.weak_below }}, or there is no answer.
+For each one, ragscope followed the needed text from the documents to the answer. The first step that loses it is the cause.</p>
+{% endif %}
+{% for note in diagnosis.notes %}
+<p class="note">{{ note }}</p>
+{% endfor %}
+{% if diagnosis.weak %}
+<div class="scroll"><table class="causes">
+<tr><th scope="col">What went wrong</th><th scope="col">Questions</th><th scope="col">What it means</th></tr>
+{% for cause, count in diagnosis.causes.items() %}
+<tr><td><b>{{ titles[cause] }}</b></td><td>{{ count }}</td><td>{{ meanings[cause] }}
+<span class="muted">({% for found in diagnosis.weak if found.cause == cause %}{{ found.id }}{{ ", " if not loop.last }}{% endfor %})</span></td></tr>
+{% endfor %}
+</table></div>
+{% endif %}
+
+{% if diagnosis.trial %}
+{% set trial = diagnosis.trial %}
+<h3>What the test showed</h3>
+{% for line in trial.verdict() %}
+<p>{% if loop.first %}<b>{{ line }}</b>{% else %}{{ line }}{% endif %}</p>
+{% endfor %}
+{% for warning in trial.warnings %}
+<p class="note">{{ warning }}</p>
+{% endfor %}
+<p class="muted">Every change was run with all {{ trial.questions }} questions and compared with the run {{ trial.base }},
+which has {{ trial.base_weak }} weak questions (a score below {{ trial.weak_below }}).
+{% if trial.base_again %}
+The diagnosed run could not be used for that, because {{ trial.base_again }}. So it was run again, and its scores can differ from the ones here.
+{% endif %}
+Spent: {{ "unknown" if trial.cost_usd is none else "$%.4f" | format(trial.cost_usd) }}{{ ", without the failed runs" if trial.errors }}.</p>
+{% if trial.variants %}
+<div class="scroll"><table>
+<tr><th scope="col">Change</th>{% for label, _ in trial_lines(trial.variants[0]) %}<th scope="col">{{ label }}</th>{% endfor %}</tr>
+{% for variant in trial.variants %}
+<tr><td><b>{{ variant.name }}:</b> {{ variant.change }}</td>{% for _, text in trial_lines(variant) %}<td>{{ text }}</td>{% endfor %}</tr>
+{% endfor %}
+</table></div>
+{% endif %}
+{% for name, error in trial.errors.items() %}
+<p class="worse">{{ name }} failed: {{ error }}</p>
+{% endfor %}
+{% for name, reason in trial.not_run.items() %}
+<p>{{ name }} was not started: {{ reason }}</p>
+{% endfor %}
+{% endif %}
+
+{% if diagnosis.groups %}
+<h3>What to try</h3>
+{% if diagnosis.groups | selectattr("suggestions") | list %}
+<p>These are suggestions to test, not facts.{% if not diagnosis.trial %}
+To test them, use <code>ragscope diagnose &lt;folder of this run&gt; --try</code>. It shows the cost and asks before it starts.{% endif %}</p>
+{% endif %}
+{% for group in diagnosis.groups if group.advice or group.suggestions or group.left_out %}
+<p><b>{{ titles[group.cause] }}</b> <span class="muted">({{ group.questions | join(", ") }})</span></p>
+{% if group.advice %}
+<p>{{ group.advice }}</p>
+{% endif %}
+{% if group.suggestions %}
+<ol>
+{% for suggestion in group.suggestions %}
+<li>{{ suggestion.change }}
+<br><span class="muted">{{ suggestion.why }}
+<br>{{ suggestion.check_text(group.questions | length) }}</span></li>
+{% endfor %}
+</ol>
+{% endif %}
+{% if group.left_out %}
+<p class="muted">Left out, because the search gets no better: {{ group.left_out | join("; ") }}</p>
+{% endif %}
+{% endfor %}
+{% endif %}
+
+{% if weak %}
+<h3>Weak questions</h3>
+<p class="muted">&ldquo;Sure&rdquo; means that the exact text was followed. &ldquo;Likely&rdquo; means that a match by words or a rule of thumb was needed, so read the evidence.</p>
+{% for question in weak %}
+{% set found = question.found %}
+<details class="question"{{ " open" if loop.first }}>
+<summary>{{ found.question }}
+<br><span class="chips">{{ found.id }}: {{ titles[found.cause] }}{% if question.sure %} ({{ question.sure }}){% endif %}</span></summary>
+<div class="scroll"><table class="evidence">
+<tr><th scope="row">Why</th><td>{{ found.reason }}</td></tr>
+<tr><th scope="row">Right answer</th><td>{{ found.reference }}</td></tr>
+<tr><th scope="row">Given answer</th><td>{{ found.answer if found.answer is not none else "No answer" }}</td></tr>
+{% if found.facts %}
+<tr><th scope="row">Needed text</th><td>{% for text, source, state in found.needed_text() %}<blockquote>{{ text }}</blockquote>
+<p class="muted">{% if source %}{{ source }}: {% endif %}{{ state }}</p>{% endfor %}</td></tr>
+{% endif %}
+{% if question.scores %}
+<tr><th scope="row">Low scores</th><td>{% for score in question.scores %}<p><b>{{ score.name }} {{ score.value }}</b>{% if score.meaning %} <span class="muted">{{ score.meaning }}</span>{% endif %}</p>
+<ul>{% for reason in score.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>{% endfor %}</td></tr>
+{% endif %}
+{% if question.fix %}
+<tr><th scope="row">What to try</th><td>{{ question.fix }}</td></tr>
+{% endif %}
+</table></div>
+</details>
+{% endfor %}
+{% endif %}

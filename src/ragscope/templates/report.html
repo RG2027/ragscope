@@ -23,6 +23,7 @@ th { font-weight: 600; white-space: nowrap; } .better { color: var(--better); } 
 summary { cursor: pointer; } .question > summary { font-weight: 600; }
 .chips { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 .reasons td:nth-child(-n+2) { white-space: nowrap; } .reasons td:last-child { min-width: 16rem; } ul { margin: .3rem 0; padding-left: 1.2rem; }
+.causes th, .causes td, .evidence th { white-space: normal; overflow-wrap: normal; } .evidence th { width: 20%; min-width: 4.5rem; } .evidence blockquote { margin: 0; } .evidence p:first-child { margin-top: 0; }
 blockquote { background: var(--panel); border-radius: 6px; margin: .4rem 0; padding: .5rem .8rem; white-space: pre-wrap; }
 </style>
 </head>
@@ -42,6 +43,10 @@ Judge: {{ runs[0].judge or "none" }}.</p>
 {% endfor %}
 </table></div>
 <p class="muted">Runs: {{ runs | map(attribute="id") | join(", ") }}</p>
+
+{% if diagnosis %}
+{% include "diagnosis.html" %}
+{% endif %}
 
 {% if settings %}
 <h2>Settings that differ</h2>

@@ -65,3 +65,18 @@ def test_two_runs_in_the_same_second_do_not_overwrite_each_other(tmp_path):
     config = make_config(tmp_path)
     folders = {run(config)[1] for _ in range(3)}
     assert len(folders) == 3
+
+
+def test_run_remembers_which_documents_it_used(tmp_path):
+    assert run(make_config(tmp_path))[0].documents_sha256 is None  # only the user's pipeline knows them
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "a.md").write_text("Tea is hot.", encoding="utf-8")
+    (tmp_path / "config.yaml").write_text(
+        "name: demo\ndataset: golden.jsonl\nllm: {provider: fake}\nembedding: {provider: fake}\n"
+        "pipeline: {documents: docs}\n",
+        encoding="utf-8",
+    )
+    first = run(load_config(tmp_path / "config.yaml"))[0].documents_sha256
+    assert first == run(load_config(tmp_path / "config.yaml"))[0].documents_sha256
+    (tmp_path / "docs" / "a.md").write_text("Tea is cold.", encoding="utf-8")
+    assert first != run(load_config(tmp_path / "config.yaml"))[0].documents_sha256

@@ -32,6 +32,9 @@ Settings that differ:
 Runs:{% for run in runs %} `{{ run.id }}`{% endfor %}
 
 
+{% if diagnosis %}
+{% include "diagnosis.md" %}
+{% endif %}
 ## Questions, lowest scores first
 
 {% for question in questions[:limit] %}

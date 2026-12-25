@@ -8,6 +8,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from types import ModuleType
 
 import pytest
+from factories import CONFIG, DOCS, GOOD, NOT_FOUND
+
+from ragscope.config import load_config
+from ragscope.runner import run
 
 LOCAL_HOSTS = {"127.0.0.1", "::1", "localhost"}
 
@@ -95,6 +99,12 @@ def openai_stub(monkeypatch):
 
 
 @pytest.fixture
+def no_local_models(monkeypatch):
+    monkeypatch.setitem(sys.modules, "fastembed", None)
+    monkeypatch.setitem(sys.modules, "fastembed.rerank.cross_encoder", None)
+
+
+@pytest.fixture
 def fake_fastembed(monkeypatch):
     """Stands in for fastembed, which would download a model. Returns the models that were loaded."""
     loaded = []
@@ -126,3 +136,38 @@ def fake_fastembed(monkeypatch):
     monkeypatch.setitem(sys.modules, "fastembed.rerank", ModuleType("fastembed.rerank"))
     monkeypatch.setitem(sys.modules, "fastembed.rerank.cross_encoder", cross)
     return loaded
+
+
+@pytest.fixture
+def saved(tmp_path):
+    """Make a real run with a real search, then write the answers and the scores by hand."""
+
+    def make(question, reference, evidence=None, answer="I do not know.", scores=None, docs=DOCS, **changes):
+        (tmp_path / "docs").mkdir()
+        for name, text in docs.items():
+            (tmp_path / "docs" / name).write_text(text, encoding="utf-8")
+        weak = [(question, reference, evidence), *changes.get("weak", [])]
+        questions = [*weak, *changes.get("healthy", [])]
+        lines = [
+            json.dumps({"id": f"q{n}", "question": q, "reference": r, "evidence": e})
+            for n, (q, r, e) in enumerate(questions, start=1)
+        ]
+        (tmp_path / "golden.jsonl").write_text("\n".join(lines), encoding="utf-8")
+        config = CONFIG
+        for old, new in changes.get("config", {}).items():
+            assert old in config
+            config = config.replace(old, new)
+        (tmp_path / "config.yaml").write_text(config, encoding="utf-8")
+        (tmp_path / "mine.py").write_text(changes.get("own", ""), encoding="utf-8")
+        record, folder = run(load_config(tmp_path / "config.yaml"))
+        result = record.items[0]
+        for number, item in enumerate(record.items):
+            item.answer, item.scores = item.reference, dict(GOOD)
+            if number < len(weak):
+                item.answer, item.scores = answer, GOOD | (NOT_FOUND if scores is None else scores)
+        if error := changes.get("error"):
+            result.answer, result.contexts, result.scores, result.error = None, [], {}, error
+        (folder / "run.json").write_text(record.model_dump_json(), encoding="utf-8")
+        return folder
+
+    return make

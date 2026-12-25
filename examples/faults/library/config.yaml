@@ -1,0 +1,24 @@
+# An example with planted faults. It shows what `ragscope diagnose` finds:
+#   ragscope diagnose examples/faults/library/run
+# The answers and verdicts in `run` were written by hand, see ../record.py. The search is real.
+
+name: library
+dataset: golden.jsonl
+
+llm: {provider: fake}
+embedding: {provider: fake}
+
+pipeline:
+  documents: docs
+  chunker: {name: markdown, chunk_size: 3000, chunk_overlap: 0}
+  retriever: {name: bm25}
+  top_k: 3
+
+metrics: [faithfulness, answer_relevancy, context_precision, context_recall]
+rubrics:
+  correctness:
+    question: Does the answer say the same as the reference?
+    levels:
+      0: Wrong, or it misses the point.
+      1: Partly right, or an important detail is missing.
+      2: Everything important is right, and nothing contradicts the reference.

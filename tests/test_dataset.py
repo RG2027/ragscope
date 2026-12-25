@@ -70,3 +70,14 @@ def test_evidence_is_only_for_the_reader_and_does_not_change_the_hash(tmp_path):
         path.write_text(json.dumps(row | extra), encoding="utf-8")
         hashes.add(load_dataset(path).sha256)
     assert len(hashes) == 1
+
+
+def test_a_question_can_have_no_quote_one_or_several(tmp_path):
+    row = {"question": "Is tea hot?", "reference": "Yes."}
+    rows = [
+        row | {"id": "a"},
+        row | {"id": "b", "evidence": "Hot."},
+        row | {"id": "c", "evidence": ["x", "y"]},
+    ]
+    dataset = load_dataset(write(tmp_path, *(json.dumps(r) for r in rows)))
+    assert [item.quotes for item in dataset.items] == [[], ["Hot."], ["x", "y"]]

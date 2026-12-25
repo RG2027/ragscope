@@ -4,7 +4,7 @@ Open-source framework to evaluate, benchmark and trace RAG pipelines, so every p
 
 ragscope asks your RAG pipeline a fixed set of questions, scores the answers with RAGAS, saves the reason for every score, and fails your CI when quality drops.
 
-> **Status: early development (v0.1).** What works today: the four RAGAS metrics with reasons, your own LLM-as-judge rubrics, synthetic test sets, HTML and Markdown reports, the CI gate, benchmarks for chunking, embeddings, search and re-ranking, local traces, optional LangSmith tracing, a small HTTP service, and any OpenAI-compatible provider. Still missing: results from a real run.
+> **Status: early development (v0.1).** What works today: the four RAGAS metrics with reasons, your own LLM-as-judge rubrics, a diagnosis that says why a score is low and tests what to change, synthetic test sets, HTML and Markdown reports, the CI gate, benchmarks for chunking, embeddings, search and re-ranking, local traces, optional LangSmith tracing, a small HTTP service, and any OpenAI-compatible provider. Still missing: results from a real run.
 
 ## Quick start
 
@@ -23,7 +23,7 @@ This asks 12 questions about five sample documents and writes a folder in `examp
 
 | File | Content |
 |---|---|
-| `report.html`, `report.md` | Scores, and the reason for each one |
+| `report.html`, `report.md` | Scores, and the reason for each one. `ragscope diagnose` adds the causes of low scores |
 | `run.json` | Answers, contexts, scores and settings |
 | `trace.json` | Latency, tokens and cost of every step |
 
@@ -47,6 +47,8 @@ flowchart TD
     scoring --> saved["Saved run<br>scores, reasons, latency, tokens, cost"]
     saved --> report["HTML and Markdown report<br>compares runs"]
     saved --> gate["ragscope gate<br>fails CI when quality drops"]
+    saved --> diagnose["ragscope diagnose<br>says why a score is low,<br>--try tests what to change"]
+    diagnose -- "adds a section" --> report
     saved -. "optional" .-> langsmith["LangSmith"]
 ```
 
@@ -123,6 +125,44 @@ rubrics:
 ```
 
 The lowest level counts as 0 and the highest as 1, so rubrics appear next to the metrics in reports, benchmarks and the gate. The judge sees the question, the answer and the reference. Change that with `inputs: [question, answer, contexts, reference]`.
+
+## Find out why a score is low
+
+```bash
+ragscope diagnose runs/<run>
+ragscope diagnose examples/faults/library/run   # an example with planted faults, needs no key
+```
+
+This reads a saved run and gives every weak question one main cause. It is free, because it follows the needed text through your documents, the chunks and the search results on your computer, and calls no paid model.
+
+| Cause | What happened |
+|---|---|
+| Not in the documents | The needed fact is missing, so no setting can help |
+| Bad chunking | The fact was split, or it is a small part of a chunk that is too big |
+| Not found by the search | No search result contains the fact |
+| Ranked too low | The right chunk is below `top_k`, or behind useless ones |
+| Made up | The model had the right text, but the answer adds claims without support |
+| Incomplete or off-topic | The model had the right text, but the answer misses a part or adds too much |
+| Unclear | The saved data does not show it, and ragscope does not guess |
+
+Every cause comes with its evidence: the needed text, its rank and the reasons of the low scores. Then you get up to three changes per cause with exact values, such as `top_k 3 -> 6`. If a change is about the search, ragscope repeats the search with it and says how many questions get their needed text. These are suggestions to test, not facts.
+
+To test them, add `--try`:
+
+```bash
+ragscope diagnose runs/<run> --try --max-cost 2
+```
+
+This shows the number of calls and the expected cost, and asks before it starts. Then it runs up to five changes (`--max-variants`), each one as a benchmark variant, and says which questions got fixed, which got worse, and what it does to cost and latency. It warns when the difference is small enough to be luck. `--max-cost` is a limit in USD, checked before every run.
+
+Everything is also in a new "Diagnosis" section of the `report.html` and `report.md` of the run.
+
+**How often is it right?** On 25 faults planted by an AI agent that did not know the rules, the first run found the right cause for 20. It also explained a problem in 3 of 7 healthy questions. The answers in that test were written by hand, so a real run can behave differently. [examples/faults](examples/faults/README.md) has the data, the mistakes and the command to measure it again.
+
+Two things make it more exact:
+
+- **Name the evidence.** Add the exact sentence of your document to a question: `"evidence": "Delivery is free above 40 EUR."`
+- **Use the built-in pipeline.** For your own function, ragscope sees only the answer and the contexts. It cannot know if a missing text was not found, cut apart or ranked too low, and says so.
 
 ## Write test questions from your documents
 

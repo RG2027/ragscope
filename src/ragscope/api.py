@@ -19,6 +19,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 import ragscope
 from ragscope.config import load_config
+from ragscope.diagnose import load_diagnosis
 from ragscope.report import render_html, render_markdown, write_reports
 from ragscope.runner import RunRecord, load_run, run
 from ragscope.types import RagscopeError
@@ -107,6 +108,13 @@ def create_app(folder: Path, allowed_hosts: list[str] = LOCAL_HOSTS) -> FastAPI:
             raise HTTPException(404, f"There is no run {', '.join(missing)}")
         return [load_run(files[run_id]) for run_id in run_ids]
 
+    def report(run_ids: list[str], format: Format) -> Response:
+        records = find(run_ids)
+        diagnosis = load_diagnosis(run_files()[run_ids[0]]) if len(run_ids) == 1 else None
+        if format == "md":
+            return Response(render_markdown(records, diagnosis), media_type="text/markdown")
+        return Response(render_html(records, diagnosis), media_type="text/html")
+
     @app.get("/", include_in_schema=False)
     def home() -> RedirectResponse:
         return RedirectResponse("/docs")
@@ -153,11 +161,11 @@ def create_app(folder: Path, allowed_hosts: list[str] = LOCAL_HOSTS) -> FastAPI:
     @app.get("/compare")
     def compare(run: Annotated[list[str], Query(min_length=1)], format: Format = "html") -> Response:
         """One report about several runs: /compare?run=<id>&run=<id>. The first one is the reference."""
-        return _report(find(run), format)
+        return report(run, format)
 
     @app.get("/runs/{run_id:path}/report")
     def read_report(run_id: str, format: Format = "html") -> Response:
-        return _report(find([run_id]), format)
+        return report([run_id], format)
 
     @app.get("/runs/{run_id:path}")
     def read_run(run_id: str) -> RunRecord:
@@ -165,12 +173,6 @@ def create_app(folder: Path, allowed_hosts: list[str] = LOCAL_HOSTS) -> FastAPI:
         return find([run_id])[0]
 
     return app
-
-
-def _report(records: list[RunRecord], format: Format) -> Response:
-    if format == "md":
-        return Response(render_markdown(records), media_type="text/markdown")
-    return Response(render_html(records), media_type="text/html")
 
 
 def _info(record: RunRecord) -> RunInfo:

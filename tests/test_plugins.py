@@ -208,3 +208,33 @@ def test_failed_model_download_is_not_blamed_on_the_settings(fake_fastembed, mon
         with pytest.raises(RagscopeError, match="some/model.*HF_HUB_DISABLE_IMPLICIT_TOKEN") as caught:
             load()
         assert "Wrong settings" not in str(caught.value)
+
+
+@pytest.mark.parametrize(
+    "name, settings", [("vector", {}), ("bm25", {}), ("hybrid", {}), ("hybrid", {"depth": 2})]
+)
+def test_asking_for_more_chunks_does_not_change_the_first_ones(name, settings):
+    """The pipeline looks further than top_k to save the ranks. That must never change an answer."""
+    chunks = [Chunk(f"{i}.md", f"{'tea ' * (i % 4)}{'milk ' * (i % 3)}cup {i}") for i in range(12)]
+    retriever = registry.create("retriever", name, embedder=FakeEmbedder(), **settings)
+    retriever.index(chunks)
+    for question in ("tea with milk in a cup", "cup 7", "milk", "tea tea cup 3"):
+        everything = retriever.search(question, top_k=12)
+        assert len(everything) == len(set(everything))
+        for top_k in (1, 2, 3, 5):
+            assert retriever.search(question, top_k=top_k) == everything[:top_k]
+
+
+def test_equal_scores_always_give_the_same_order():
+    """Rounding inside the search differs from call to call, so equal chunks used to swap places."""
+    retriever = registry.create("retriever", "vector", embedder=FakeEmbedder())
+    retriever.index([Chunk(f"{i}.md", f"cup {i}") for i in range(12)])
+    orders = {tuple(c.source for c in retriever.search("cup", top_k=5)) for _ in range(20)}
+    assert orders == {("0.md", "1.md", "2.md", "3.md", "4.md")}
+
+
+def test_hybrid_looks_equally_deep_for_every_top_k():
+    retriever = registry.create("retriever", "hybrid", embedder=FixedVectors(), depth=2)
+    retriever.index([Chunk(text, text) for text in FixedVectors.VECTORS])
+    [best] = retriever.search("tea leaf", top_k=1)
+    assert [best] == retriever.search("tea leaf", top_k=3)[:1]

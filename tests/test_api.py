@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from ragscope import api
 from ragscope.benchmark import run_benchmark
 from ragscope.config import load_config
+from ragscope.diagnose import diagnose
 from ragscope.runner import run
 
 CONFIG = """
@@ -40,7 +41,7 @@ def client(project):
 
 
 def finished(client, job):
-    for _ in range(500):
+    for _ in range(3000):  # the first run loads RAGAS, which takes some seconds
         job = client.get(f"/jobs/{job['id']}").json()
         if job["status"] in ("done", "failed"):
             return job
@@ -155,3 +156,15 @@ def test_other_websites_cannot_start_a_run(client):
         client.post("/runs", json={"config": "config.yaml"}, headers={"Host": "evil.test"}).status_code == 400
     )
     assert client.get("/runs").json() == []
+
+
+def test_report_of_a_run_shows_its_saved_diagnosis(client, project):
+    _, folder = run(load_config(project / "config.yaml"))
+    for path in (f"/runs/{folder.name}/report", f"/compare?run={folder.name}"):
+        assert "Diagnosis" not in client.get(path).text
+    result = diagnose(folder, weak_below=1)
+    (folder / "diagnosis.json").write_text(result.model_dump_json(), encoding="utf-8")
+    for path in (f"/runs/{folder.name}/report", f"/compare?run={folder.name}"):
+        assert "Diagnosis" in client.get(path).text
+        assert "Diagnosis" in client.get(f"{path}{'&' if '?' in path else '?'}format=md").text
+    assert "Diagnosis" not in client.get(f"/compare?run={folder.name}&run={folder.name}").text

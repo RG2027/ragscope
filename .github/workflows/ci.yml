@@ -48,6 +48,8 @@ jobs:
       - run: ragscope gate examples/quickstart/config.yaml
       - run: ragscope benchmark examples/quickstart/benchmark.yaml
       - run: ragscope generate examples/quickstart/config.yaml
+      - run: ragscope diagnose examples/faults/library/run
+      - run: python examples/faults/measure.py examples/faults/heldout
       - name: Show the reports on the job page
         if: always()
         run: cat examples/quickstart/runs/*/report.md examples/quickstart/runs/*/comparison.md >> "$GITHUB_STEP_SUMMARY"

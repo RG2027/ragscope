@@ -112,3 +112,27 @@ def test_question_without_any_match_still_gets_an_answer(tmp_path):
     (tmp_path / "config.yaml").write_text(text, encoding="utf-8")
     result = build_pipeline(load_config(tmp_path / "config.yaml"))("penguins")
     assert result.contexts == []
+
+
+def test_trace_remembers_more_chunks_than_the_llm_gets(tmp_path):
+    """`ragscope diagnose` needs the rank of a chunk that was not good enough for the answer."""
+    built_in(tmp_path, {f"{i:02}.md": f"Coffee number {i}." for i in range(25)})
+    text = BUILT_IN.replace("top_k: 1", "top_k: 2")
+    (tmp_path / "config.yaml").write_text(text, encoding="utf-8")
+    with trace("q") as t:
+        result = build_pipeline(load_config(tmp_path / "config.yaml"))("Which coffee?")
+    [search] = [s for s in t.spans if s.name == "retrieve"]
+    assert len(search.found) == 20
+    assert result.contexts == [chunk.text for chunk in search.found[:2]]
+    assert search.found[0].source.endswith(".md")
+
+
+def test_trace_remembers_the_order_after_the_reranker(tmp_path):
+    built_in(tmp_path, {f"{i}.md": f"Coffee number {i}." for i in range(8)})
+    text = BUILT_IN.replace("top_k: 1", "top_k: 2, candidates: 6, reranker: embedding, retriever: bm25")
+    (tmp_path / "config.yaml").write_text(text, encoding="utf-8")
+    with trace("q") as t:
+        result = build_pipeline(load_config(tmp_path / "config.yaml"))("Coffee number 5?")
+    found = {s.name: s.found for s in t.spans if s.name in ("retrieve", "rerank")}
+    assert len(found["rerank"]) == 6 and set(found["rerank"]) == set(found["retrieve"])
+    assert result.contexts == [chunk.text for chunk in found["rerank"][:2]]

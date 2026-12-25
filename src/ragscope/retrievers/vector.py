@@ -7,6 +7,7 @@ from ragscope.registry import register
 from ragscope.types import Chunk
 
 COLLECTION = "chunks"
+SPARE = 50
 
 
 @register("retriever", "vector")
@@ -16,6 +17,7 @@ class VectorRetriever:
         self._client = QdrantClient(":memory:")
 
     def index(self, chunks: list[Chunk]) -> None:
+        self._chunks = chunks
         vectors = self._embedder.embed([c.text for c in chunks])
         self._client.create_collection(
             COLLECTION,
@@ -24,12 +26,15 @@ class VectorRetriever:
         self._client.upsert(
             COLLECTION,
             points=[
-                models.PointStruct(id=i, vector=vector, payload={"source": chunk.source, "text": chunk.text})
-                for i, (chunk, vector) in enumerate(zip(chunks, vectors, strict=True))
+                models.PointStruct(id=position, vector=vector)
+                for position, (_, vector) in enumerate(zip(chunks, vectors, strict=True))
             ],
         )
 
     def search(self, question: str, top_k: int) -> list[Chunk]:
         [vector] = self._embedder.embed([question])
-        points = self._client.query_points(COLLECTION, query=vector, limit=top_k).points
-        return [Chunk(p.payload["source"], p.payload["text"]) for p in points]
+        # Equal scores come back in a changing order. Some spare results are read as well, so that the
+        # limit does not cut between equal chunks before they are sorted.
+        points = self._client.query_points(COLLECTION, query=vector, limit=top_k + SPARE).points
+        ranked = sorted(points, key=lambda point: (-round(point.score, 6), point.id))
+        return [self._chunks[point.id] for point in ranked[:top_k]]

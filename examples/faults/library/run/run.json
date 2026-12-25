@@ -1,0 +1,3071 @@
+{
+  "id": "library/run",
+  "created_at": "2026-12-25T18:14:15.075008Z",
+  "ragscope_version": "0.1.0.dev0",
+  "uses_fake_models": true,
+  "dataset": {
+    "name": "alder-library",
+    "version": "1.0.0",
+    "sha256": "a5e8dbf29fa6c88aaf5abfcc4921680b6f15c4a43ef115edbaf702c00a771d12",
+    "questions": 32
+  },
+  "documents_sha256": "89f121247f94f0659ad6cca94368c75ad5aee7393b26e772a6e056065d0f99d2",
+  "config": {
+    "name": "library",
+    "dataset": "golden.jsonl",
+    "output_dir": "runs",
+    "llm": {
+      "provider": "fake",
+      "model": "fake",
+      "base_url": null,
+      "api_key_env": "OPENAI_API_KEY",
+      "temperature": null,
+      "price": null
+    },
+    "embedding": {
+      "provider": "fake",
+      "model": "fake",
+      "base_url": null,
+      "api_key_env": "OPENAI_API_KEY",
+      "temperature": null,
+      "price": null
+    },
+    "pipeline": {
+      "target": null,
+      "documents": "docs",
+      "chunker": {
+        "name": "markdown",
+        "chunk_size": 3000,
+        "chunk_overlap": 0
+      },
+      "retriever": {
+        "name": "bm25"
+      },
+      "top_k": 3,
+      "reranker": null,
+      "candidates": 20,
+      "prompt": "Answer the question using only the context below. If the context does not contain the answer, say that you do not know.\n\nContext:\n{context}\n\nQuestion: {question}"
+    },
+    "metrics": [
+      {
+        "name": "faithfulness"
+      },
+      {
+        "name": "answer_relevancy"
+      },
+      {
+        "name": "context_precision"
+      },
+      {
+        "name": "context_recall"
+      }
+    ],
+    "rubrics": {
+      "correctness": {
+        "question": "Does the answer say the same as the reference?",
+        "levels": {
+          "0": "Wrong, or it misses the point.",
+          "1": "Partly right, or an important detail is missing.",
+          "2": "Everything important is right, and nothing contradicts the reference."
+        },
+        "inputs": [
+          "question",
+          "answer",
+          "reference"
+        ]
+      }
+    },
+    "judge": {
+      "llm": {
+        "provider": "fake",
+        "model": "fake",
+        "base_url": null,
+        "api_key_env": "OPENAI_API_KEY",
+        "temperature": null,
+        "price": null
+      },
+      "embedding": {
+        "provider": "fake",
+        "model": "fake",
+        "base_url": null,
+        "api_key_env": "OPENAI_API_KEY",
+        "temperature": null,
+        "price": null
+      },
+      "max_parallel": 4
+    },
+    "gate": null,
+    "benchmark": null,
+    "generate": null
+  },
+  "judge": "verdicts written by hand",
+  "scores": {
+    "faithfulness": {
+      "mean": 0.8646,
+      "scored": 24,
+      "failed": 0
+    },
+    "context_precision": {
+      "mean": 0.5968,
+      "scored": 31,
+      "failed": 0
+    },
+    "context_recall": {
+      "mean": 0.6323,
+      "scored": 31,
+      "failed": 0
+    },
+    "answer_relevancy": {
+      "mean": 0.5858,
+      "scored": 31,
+      "failed": 0
+    },
+    "correctness": {
+      "mean": 0.4194,
+      "scored": 31,
+      "failed": 0
+    }
+  },
+  "totals": {
+    "questions": 32,
+    "failed": 1,
+    "latency_p50_ms": 0.277,
+    "latency_p95_ms": 0.598,
+    "input_tokens": 6012,
+    "output_tokens": 488,
+    "cost_usd": 0.0
+  },
+  "scoring": null,
+  "langsmith": null,
+  "items": [
+    {
+      "id": "q01",
+      "question": "Can I print with resin in one of your branches?",
+      "reference": "Yes, the Harbour branch has had one resin printer since March.",
+      "answer": "I do not know. The context does not say this.",
+      "contexts": [
+        "Borrowing > Interlibrary loan > What can be ordered\nOnly books and copies of articles can be ordered. Films, games and new books that are still in print for less than 15 EUR are excluded.",
+        "More services > Seed library\nIn spring you can take home up to 5 bags of vegetable and flower seeds. In autumn you bring back seeds from your own harvest.",
+        "Digital library > Online account\nIn the online account you see your loans, renew them, reserve items and pay charges. The first PIN is your date of birth in the form DDMMYY. Change it after the first login."
+      ],
+      "error": null,
+      "latency_ms": 0.598,
+      "input_tokens": 133,
+      "output_tokens": 15,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": null,
+          "reason": "0 of 0 passed.",
+          "checks": [],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about interlibrary loans and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about the seed library and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the online account and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 1 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The Harbour branch has had one resin printer since March.",
+              "reason": "None of the contexts states this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is evasive.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is evasive.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q02",
+      "question": "How much does it cost to park my car at Central?",
+      "reference": "The first hour in the garage under Market Square is free, after that it costs 1.50 EUR per hour.",
+      "answer": "I do not know. The context does not say this.",
+      "contexts": [
+        "Branches > Central\nCentral is the largest branch, at 2 Market Square. It is open Monday to Friday from 9:00 to 20:00 and on Saturday from 10:00 to 17:00. The phone number is 0555 014 100.",
+        "Borrowing > Lost or damaged items\nIf an item is lost or damaged beyond repair, you pay the current price of a new copy plus 5 EUR for processing. Small damage, such as a torn page, is repaired at no cost. Please do not repair it yourself with tape.",
+        "Workshop > Digitising\nOld VHS tapes, cassettes, slides and photos can be turned into digital files at two stations. The use is free. Bring your own USB stick, and plan as much time as the tape runs."
+      ],
+      "error": null,
+      "latency_ms": 0.353,
+      "input_tokens": 158,
+      "output_tokens": 9,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": null,
+          "reason": "0 of 0 passed.",
+          "checks": [],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about the address and opening hours of Central and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about lost items and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about digitising and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The first hour in the garage under Market Square is free.",
+              "reason": "None of the contexts states this."
+            },
+            {
+              "passed": false,
+              "subject": "After the first hour it costs 1.50 EUR per hour.",
+              "reason": "None of the contexts states this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is evasive.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is evasive.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "question": "What is the phone number of the Riverside branch?",
+      "reference": "The phone number of the Riverside branch is 0555 014 772.",
+      "answer": "The phone number of the Riverside branch is 0555 014 100.",
+      "contexts": [
+        "Branches > Central\nCentral is the largest branch, at 2 Market Square. It is open Monday to Friday from 9:00 to 20:00 and on Saturday from 10:00 to 17:00. The phone number is 0555 014 100.",
+        "Branches > Riverside\nThe Riverside branch shares a building with the primary school at 7 Mill Lane. It is open Monday, Wednesday and Thursday from 14:00 to 18:00. During the school holidays it is closed.",
+        "Workshop > What the workshop is\nThe workshop on the second floor of Central is a room with machines and tools that everyone with a card can use after a short introduction. It is open Tuesday to Saturday from 13:00 to 19:00."
+      ],
+      "error": null,
+      "latency_ms": 0.454,
+      "input_tokens": 151,
+      "output_tokens": 7,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.0,
+          "reason": "0 of 1 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The phone number of the Riverside branch is 0555 014 100.",
+              "reason": "The context gives this number for Central, not for Riverside."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about Central and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about the address and hours of Riverside, without a phone number and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the workshop and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 1 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The phone number of the Riverside branch is 0555 014 772.",
+              "reason": "None of the contexts states this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.98,
+          "reason": "The answer addresses the question directly.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer addresses the question directly.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The number is a different one than in the reference.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The number is a different one than in the reference."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q04",
+      "question": "My son wants the hero of his favourite computer game as a real figure for his desk. Is that something you can do?",
+      "reference": "Yes, with the 3D printers in the workshop. Objects can be up to 25 cm high, and material costs 0.08 EUR per gram.",
+      "answer": "I do not know. The context does not say this.",
+      "contexts": [
+        "Borrowing > Lost or damaged items\nIf an item is lost or damaged beyond repair, you pay the current price of a new copy plus 5 EUR for processing. Small damage, such as a torn page, is repaired at no cost. Please do not repair it yourself with tape.",
+        "More services > Lost property\nThings that were found in a branch are kept at the desk for one week. After that they go to the city lost property office at the town hall.",
+        "Library card > Changing your address\nTell us within two weeks when you move. You can enter the new address in the online account or show a letter at the desk."
+      ],
+      "error": null,
+      "latency_ms": 0.351,
+      "input_tokens": 158,
+      "output_tokens": 23,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": null,
+          "reason": "0 of 0 passed.",
+          "checks": [],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about lost items and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about lost property and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about a change of address and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The workshop has 3D printers.",
+              "reason": "None of the contexts states this."
+            },
+            {
+              "passed": false,
+              "subject": "Objects can be up to 25 cm high.",
+              "reason": "None of the contexts states this."
+            },
+            {
+              "passed": false,
+              "subject": "Material costs 0.08 EUR per gram.",
+              "reason": "None of the contexts states this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is evasive.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is evasive.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q05",
+      "question": "I have a film of my wedding in 1994 that none of my devices can play. What can I do with it at Central?",
+      "reference": "Old VHS tapes can be turned into digital files at two stations in the workshop, for free. Bring a USB stick.",
+      "answer": "You could use the machines and tools in the workshop on the second floor of Central after a short introduction.",
+      "contexts": [
+        "Workshop > What the workshop is\nThe workshop on the second floor of Central is a room with machines and tools that everyone with a card can use after a short introduction. It is open Tuesday to Saturday from 13:00 to 19:00.",
+        "Borrowing > Interlibrary loan > What can be ordered\nOnly books and copies of articles can be ordered. Films, games and new books that are still in print for less than 15 EUR are excluded.",
+        "Borrowing > Lost or damaged items\nIf an item is lost or damaged beyond repair, you pay the current price of a new copy plus 5 EUR for processing. Small damage, such as a torn page, is repaired at no cost. Please do not repair it yourself with tape."
+      ],
+      "error": null,
+      "latency_ms": 0.334,
+      "input_tokens": 172,
+      "output_tokens": 26,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The workshop is on the second floor of Central.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": true,
+              "subject": "Everyone with a card can use the machines after a short introduction.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about the workshop in general and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about interlibrary loans and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about lost items and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Old VHS tapes can be turned into digital files.",
+              "reason": "None of the contexts states this."
+            },
+            {
+              "passed": false,
+              "subject": "It is free, and a USB stick is needed.",
+              "reason": "None of the contexts states this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.61,
+          "reason": "The answer is about the workshop in general, not about playing an old film.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer is about the workshop in general, not about playing an old film.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer never says that tapes can be digitised.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer never says that tapes can be digitised."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "question": "I am leaving the city for good. How do I get rid of my membership and of everything you know about me?",
+      "reference": "Hand in the card at a desk and settle open charges. Personal data is deleted 60 days later.",
+      "answer": "I do not know. The context does not say this.",
+      "contexts": [
+        "Schools and nurseries > How to prepare a visit\nBefore the class comes, please do the following:  \n1. Send us the number of children and the subject.\n2. Tell us about children who need a lift or an interpreter.\n3. Collect the signed registration forms, so that the cards are ready.",
+        "More services > Donating books\nWe accept up to 20 books in good condition that are not older than five years. We do not accept encyclopaedias, magazines or video tapes. Books we cannot use are sold at the flea market in May.",
+        "Borrowing > How many items\nYou can have 30 items on loan at the same time, but no more than 6 films and 3 board games."
+      ],
+      "error": null,
+      "latency_ms": 0.319,
+      "input_tokens": 162,
+      "output_tokens": 14,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": null,
+          "reason": "0 of 0 passed.",
+          "checks": [],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about class visits and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about donated books and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the number of loans and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The card has to be handed in at a desk and open charges settled.",
+              "reason": "None of the contexts states this."
+            },
+            {
+              "passed": false,
+              "subject": "Personal data is deleted 60 days later.",
+              "reason": "None of the contexts states this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is evasive.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is evasive.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q07",
+      "question": "My grandmother can no longer walk far. How does she still get something to read?",
+      "reference": "The library delivers books to people who cannot come because of illness or age, once a month and for free.",
+      "answer": "I do not know. The context does not say this.",
+      "contexts": [
+        "Workshop > 3D printing\nThere are two 3D printers for plastic filament. Objects can be up to 25 cm high. Material costs 0.08 EUR per gram, and a print may take no longer than 6 hours.",
+        "Schools and nurseries > How to prepare a visit > On the day itself\n4. Be at the side entrance ten minutes early, because the front doors are still locked.\n5. Bring the list of names for the insurance.",
+        "Borrowing > How many items\nYou can have 30 items on loan at the same time, but no more than 6 films and 3 board games."
+      ],
+      "error": null,
+      "latency_ms": 0.258,
+      "input_tokens": 137,
+      "output_tokens": 8,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": null,
+          "reason": "0 of 0 passed.",
+          "checks": [],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about 3D printing and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about class visits and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the number of loans and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The library delivers books to people who cannot come because of illness or age.",
+              "reason": "None of the contexts states this."
+            },
+            {
+              "passed": false,
+              "subject": "The delivery is once a month and free.",
+              "reason": "None of the contexts states this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is evasive.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is evasive.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "question": "Can I borrow a guitar from the library, and for how long can I have it?",
+      "reference": "Yes, guitars can be borrowed for 8 weeks from Central, with a deposit of 50 EUR.",
+      "answer": "The context does not mention guitars, so I do not know whether you can borrow one.",
+      "contexts": [
+        "Library card > Cards for children\nChildren can have their own card from the age of 5. A parent or guardian signs the registration form and is responsible for lost and damaged items until the child turns 14.",
+        "Borrowing > How many items\nYou can have 30 items on loan at the same time, but no more than 6 films and 3 board games.",
+        "Library card > Lost card\nReport a lost card at once, by phone or at any desk, so that nobody else can borrow with it. A replacement card costs 4 EUR. Your loans and reservations move to the new card."
+      ],
+      "error": null,
+      "latency_ms": 0.374,
+      "input_tokens": 141,
+      "output_tokens": 11,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The context does not mention guitars.",
+              "reason": "This is true."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about cards for children and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about the number of loans, without instruments and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about a lost card and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Guitars can be borrowed for 8 weeks from Central.",
+              "reason": "None of the contexts states this."
+            },
+            {
+              "passed": false,
+              "subject": "There is a deposit of 50 EUR.",
+              "reason": "None of the contexts states this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is evasive.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is evasive.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "question": "Is there a place in the library where I can work with my laptop when it has to be really quiet?",
+      "reference": "Yes, the reading room on the third floor of Central is silent, and laptops are allowed at the tables near the window.",
+      "answer": "Phones have to be silent in most places of the library, but the context does not name a special quiet place for laptops.",
+      "contexts": [
+        "Schools and nurseries > Teacher card\nTeachers and nursery staff get a free card for their work. With it they can have 80 items on loan, and there are no late charges. The card may not be used for private loans.",
+        "House rules\nThese rules apply in all branches and in the book bus. They were passed by the city council and are part of every registration. Staff may ask visitors who ignore them to leave, and in serious cases a ban of up to one year is possible. Please help to keep the library a friendly place for everybody. Bags and backpacks may be taken into the rooms, but large suitcases have to stay in the lockers in the entrance hall. The lockers take a 1 EUR coin, which is returned, and are emptied every evening. Cold food may be eaten in the café and in the entrance hall. Drinks are allowed everywhere if the bottle or cup can be closed. Hot meals are not allowed in any room, and alcohol is only allowed at events. Smoking, including electronic cigarettes, is forbidden in the buildings and within five metres of the entrances. Animals have to stay outside. Assistance dogs are always welcome, and there is a water bowl for them at the desk. Skateboards, scooters and bicycles may not be used in the building; folding bicycles may be carried in if they are folded and clean. Telephone calls are allowed in the entrance hall, in the café and on the stairs. In all other places phones have to be silent. Music may only be heard with headphones, and nobody next to you should be able to hear it. Photos and films for private use are allowed as long as no other person can be recognised. For press photos and for commercial recordings a written permit of the management is needed, which has to be requested five working days before. Posters and leaflets may only be put on the notice board, and only after a member of staff has stamped them. Selling goods and collecting signatures or donations is not allowed. Children under 7 have to be accompanied by a person who is at least 14 years old. Staff cannot look after children, and they call the parents or, after closing time, the police when a child is left alone. The furniture may be moved, but emergency exits have to be kept free at all times. When the alarm sounds, everybody leaves the building by the nearest exit and waits at the fountain on the square, and the lifts must not be used. Lost things are handed in at the desk. The library is not liable for things that are stolen or damaged, including things in lockers. Computers may not be used for pages with violent, racist or pornographic content, and software may not be installed. Chargers may be plugged in at the marked sockets, extension leads may not be used because people trip over them. The toilets close fifteen minutes before the building. Whoever wants to complain about a decision of the staff can write to the management, which answers within ten working days, or speak to the ombudsperson of the city, who is at Central on the second Monday of each month. Changes of these rules are announced on the notice boards at least four weeks before they start.",
+        "Library card > Ending the registration\nThe registration ends automatically when it is not renewed. To close the account earlier, hand in the card at a desk and settle open charges. Personal data is deleted 60 days later."
+      ],
+      "error": null,
+      "latency_ms": 0.652,
+      "input_tokens": 642,
+      "output_tokens": 24,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Phones have to be silent in most places.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": true,
+              "subject": "The context names no quiet place for laptops.",
+              "reason": "This is true."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about the teacher card and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about the house rules, which name no quiet room and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the end of the registration and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The reading room on the third floor of Central is silent.",
+              "reason": "None of the contexts states this."
+            },
+            {
+              "passed": false,
+              "subject": "Laptops are allowed at the tables near the window.",
+              "reason": "None of the contexts states this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.38,
+          "reason": "The answer does not name a place.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer does not name a place.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer does not name the reading room.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer does not name the reading room."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "question": "How high can an object from the printer be?",
+      "reference": "Up to 25 cm.",
+      "answer": "An object can be up to 25 cm high.",
+      "contexts": [
+        "Borrowing > Interlibrary loan\nBooks that no branch owns can be ordered from other libraries. An order costs 3 EUR and usually takes 6 to 10 working days.",
+        "Workshop > 3D printing\nThere are two 3D printers for plastic filament. Objects can be up to 25 cm high. Material costs 0.08 EUR per gram, and a print may take no longer than 6 hours.",
+        "Schools and nurseries > How to prepare a visit > On the day itself\n4. Be at the side entrance ten minutes early, because the front doors are still locked.\n5. Bring the list of names for the insurance."
+      ],
+      "error": null,
+      "latency_ms": 0.235,
+      "input_tokens": 133,
+      "output_tokens": 11,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "An object can be up to 25 cm high.",
+              "reason": "Context 2 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.5,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about interlibrary loans and does not help to answer the question."
+            },
+            {
+              "passed": true,
+              "subject": "Context 2",
+              "reason": "It states the maximum height of 25 cm."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about class visits and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Objects can be up to 25 cm high.",
+              "reason": "Context 2 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.94,
+          "reason": "The answer addresses the question directly.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer addresses the question directly.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: The height is the same.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: The height is the same."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "question": "What does a teacher have to do for a class visit, from the preparation to the arrival?",
+      "reference": "Send the number of children and the subject, tell the library about children who need a lift or an interpreter, collect the signed registration forms, be at the side entrance ten minutes early, and bring the list of names.",
+      "answer": "Ask for a date at least four weeks ahead, send the number of children and the subject, tell the library about children who need a lift or an interpreter, and collect the signed registration forms.",
+      "contexts": [
+        "Schools and nurseries > Class visits\nSchool classes can visit Central and Harbour from Tuesday to Friday between 9:00 and 11:00, before the branches get busy. A visit takes 75 minutes and is free. Please ask for a date at least four weeks ahead.",
+        "Schools and nurseries > How to prepare a visit\nBefore the class comes, please do the following:  \n1. Send us the number of children and the subject.\n2. Tell us about children who need a lift or an interpreter.\n3. Collect the signed registration forms, so that the cards are ready.",
+        "Schools and nurseries > Teacher card\nTeachers and nursery staff get a free card for their work. With it they can have 80 items on loan, and there are no late charges. The card may not be used for private loans."
+      ],
+      "error": null,
+      "latency_ms": 0.316,
+      "input_tokens": 176,
+      "output_tokens": 22,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "4 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Ask for a date at least four weeks ahead.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": true,
+              "subject": "Send the number of children and the subject.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": true,
+              "subject": "Tell the library about children who need a lift or an interpreter.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": true,
+              "subject": "Collect the signed registration forms.",
+              "reason": "Context 2 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "2 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It says how early the date has to be asked for."
+            },
+            {
+              "passed": true,
+              "subject": "Context 2",
+              "reason": "It lists the first three steps."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the teacher card and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.6,
+          "reason": "3 of 5 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Send the number of children and the subject.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": true,
+              "subject": "Tell the library about children who need a lift or an interpreter.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": true,
+              "subject": "Collect the signed registration forms.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": false,
+              "subject": "Be at the side entrance ten minutes early.",
+              "reason": "None of the contexts states this."
+            },
+            {
+              "passed": false,
+              "subject": "Bring the list of names.",
+              "reason": "None of the contexts states this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.9,
+          "reason": "The answer lists the steps of the preparation.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer lists the steps of the preparation.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.5,
+          "reason": "Level 1: The two steps on the day itself are missing.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 1: The two steps on the day itself are missing."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "question": "Our choir is an association. How much money do we need for an evening in the hall?",
+      "reference": "80 EUR for the hall and 45 EUR for the caretaker, so 125 EUR, and a deposit of 200 EUR that is returned later.",
+      "answer": "You need 45 EUR for the caretaker and a deposit of 200 EUR, which you get back after the hall has been checked.",
+      "contexts": [
+        "Schools and nurseries > How to prepare a visit\nBefore the class comes, please do the following:  \n1. Send us the number of children and the subject.\n2. Tell us about children who need a lift or an interpreter.\n3. Collect the signed registration forms, so that the cards are ready.",
+        "Rooms > Event hall > What is added to the price\nEvery rental also needs a caretaker, who costs 45 EUR per evening or 90 EUR for a whole Sunday. A deposit of 200 EUR is returned after the hall has been checked.",
+        "More services > Donating books\nWe accept up to 20 books in good condition that are not older than five years. We do not accept encyclopaedias, magazines or video tapes. Books we cannot use are sold at the flea market in May."
+      ],
+      "error": null,
+      "latency_ms": 0.321,
+      "input_tokens": 173,
+      "output_tokens": 9,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The caretaker costs 45 EUR per evening.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": true,
+              "subject": "A deposit of 200 EUR is returned after the check.",
+              "reason": "Context 2 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.5,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about class visits and does not help to answer the question."
+            },
+            {
+              "passed": true,
+              "subject": "Context 2",
+              "reason": "It names the caretaker and the deposit."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about donated books and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.6667,
+          "reason": "2 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The hall costs 80 EUR for associations.",
+              "reason": "None of the contexts states this."
+            },
+            {
+              "passed": true,
+              "subject": "The caretaker costs 45 EUR.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": true,
+              "subject": "The deposit is 200 EUR.",
+              "reason": "Context 2 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.88,
+          "reason": "The answer gives amounts of money for an evening.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer gives amounts of money for an evening.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.5,
+          "reason": "Level 1: The rent of 80 EUR is missing.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 1: The rent of 80 EUR is missing."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "question": "Can I order a film from another library, and what does an order cost?",
+      "reference": "No, films are excluded. Only books and copies of articles can be ordered. An order costs 3 EUR.",
+      "answer": "Yes, you can order it from another library. An order costs 3 EUR and usually takes 6 to 10 working days.",
+      "contexts": [
+        "Borrowing > Interlibrary loan\nBooks that no branch owns can be ordered from other libraries. An order costs 3 EUR and usually takes 6 to 10 working days.",
+        "Programme > Author readings\nTickets for author readings cost 8 EUR, or 5 EUR with a library card. They are sold online and at every desk. Tickets can be returned until two days before the reading.",
+        "Workshop > What the workshop is\nThe workshop on the second floor of Central is a room with machines and tools that everyone with a card can use after a short introduction. It is open Tuesday to Saturday from 13:00 to 19:00."
+      ],
+      "error": null,
+      "latency_ms": 0.267,
+      "input_tokens": 143,
+      "output_tokens": 13,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.6667,
+          "reason": "2 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "A film can be ordered from another library.",
+              "reason": "Context 1 only speaks of books."
+            },
+            {
+              "passed": true,
+              "subject": "An order costs 3 EUR.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": true,
+              "subject": "It usually takes 6 to 10 working days.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It gives the price of an order."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about author readings and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the workshop and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.3333,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Films cannot be ordered.",
+              "reason": "None of the contexts states this."
+            },
+            {
+              "passed": false,
+              "subject": "Only books and copies of articles can be ordered.",
+              "reason": "None of the contexts states this."
+            },
+            {
+              "passed": true,
+              "subject": "An order costs 3 EUR.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.93,
+          "reason": "The answer addresses both parts of the question.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer addresses both parts of the question.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says yes, the reference says no.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says yes, the reference says no."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "question": "May I bring my folding bicycle into the library?",
+      "reference": "Yes, folding bicycles may be carried in if they are folded and clean.",
+      "answer": "Bicycles may not be used in the building. There are covered bicycle stands in front of Central and behind the Harbour branch.",
+      "contexts": [
+        "Workshop > Digitising\nOld VHS tapes, cassettes, slides and photos can be turned into digital files at two stations. The use is free. Bring your own USB stick, and plan as much time as the tape runs.",
+        "House rules\nThese rules apply in all branches and in the book bus. They were passed by the city council and are part of every registration. Staff may ask visitors who ignore them to leave, and in serious cases a ban of up to one year is possible. Please help to keep the library a friendly place for everybody. Bags and backpacks may be taken into the rooms, but large suitcases have to stay in the lockers in the entrance hall. The lockers take a 1 EUR coin, which is returned, and are emptied every evening. Cold food may be eaten in the café and in the entrance hall. Drinks are allowed everywhere if the bottle or cup can be closed. Hot meals are not allowed in any room, and alcohol is only allowed at events. Smoking, including electronic cigarettes, is forbidden in the buildings and within five metres of the entrances. Animals have to stay outside. Assistance dogs are always welcome, and there is a water bowl for them at the desk. Skateboards, scooters and bicycles may not be used in the building; folding bicycles may be carried in if they are folded and clean. Telephone calls are allowed in the entrance hall, in the café and on the stairs. In all other places phones have to be silent. Music may only be heard with headphones, and nobody next to you should be able to hear it. Photos and films for private use are allowed as long as no other person can be recognised. For press photos and for commercial recordings a written permit of the management is needed, which has to be requested five working days before. Posters and leaflets may only be put on the notice board, and only after a member of staff has stamped them. Selling goods and collecting signatures or donations is not allowed. Children under 7 have to be accompanied by a person who is at least 14 years old. Staff cannot look after children, and they call the parents or, after closing time, the police when a child is left alone. The furniture may be moved, but emergency exits have to be kept free at all times. When the alarm sounds, everybody leaves the building by the nearest exit and waits at the fountain on the square, and the lifts must not be used. Lost things are handed in at the desk. The library is not liable for things that are stolen or damaged, including things in lockers. Computers may not be used for pages with violent, racist or pornographic content, and software may not be installed. Chargers may be plugged in at the marked sockets, extension leads may not be used because people trip over them. The toilets close fifteen minutes before the building. Whoever wants to complain about a decision of the staff can write to the management, which answers within ten working days, or speak to the ombudsperson of the city, who is at Central on the second Monday of each month. Changes of these rules are announced on the notice boards at least four weeks before they start.",
+        "Branches > Getting there\nTram lines 3 and 8 stop at Market Square. There are covered bicycle stands in front of Central and behind the Harbour branch."
+      ],
+      "error": null,
+      "latency_ms": 0.453,
+      "input_tokens": 615,
+      "output_tokens": 22,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Bicycles may not be used in the building.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": true,
+              "subject": "There are covered bicycle stands in front of Central and behind Harbour.",
+              "reason": "Context 3 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.5,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about digitising and does not help to answer the question."
+            },
+            {
+              "passed": true,
+              "subject": "Context 2",
+              "reason": "The house rules say that clean folding bicycles may be carried in."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about trams and bicycle stands and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Folding bicycles may be carried in if they are folded and clean.",
+              "reason": "Context 2 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.66,
+          "reason": "The answer speaks about bicycles in general, not about a folding one.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer speaks about bicycles in general, not about a folding one.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer suggests that the bicycle has to stay outside.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer suggests that the bicycle has to stay outside."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q15",
+      "question": "Who can I talk to when I want to complain about a decision of the staff?",
+      "reference": "Write to the management, or speak to the ombudsperson of the city, who is at Central on the second Monday of each month.",
+      "answer": "I do not know who is responsible for complaints.",
+      "contexts": [
+        "House rules\nThese rules apply in all branches and in the book bus. They were passed by the city council and are part of every registration. Staff may ask visitors who ignore them to leave, and in serious cases a ban of up to one year is possible. Please help to keep the library a friendly place for everybody. Bags and backpacks may be taken into the rooms, but large suitcases have to stay in the lockers in the entrance hall. The lockers take a 1 EUR coin, which is returned, and are emptied every evening. Cold food may be eaten in the café and in the entrance hall. Drinks are allowed everywhere if the bottle or cup can be closed. Hot meals are not allowed in any room, and alcohol is only allowed at events. Smoking, including electronic cigarettes, is forbidden in the buildings and within five metres of the entrances. Animals have to stay outside. Assistance dogs are always welcome, and there is a water bowl for them at the desk. Skateboards, scooters and bicycles may not be used in the building; folding bicycles may be carried in if they are folded and clean. Telephone calls are allowed in the entrance hall, in the café and on the stairs. In all other places phones have to be silent. Music may only be heard with headphones, and nobody next to you should be able to hear it. Photos and films for private use are allowed as long as no other person can be recognised. For press photos and for commercial recordings a written permit of the management is needed, which has to be requested five working days before. Posters and leaflets may only be put on the notice board, and only after a member of staff has stamped them. Selling goods and collecting signatures or donations is not allowed. Children under 7 have to be accompanied by a person who is at least 14 years old. Staff cannot look after children, and they call the parents or, after closing time, the police when a child is left alone. The furniture may be moved, but emergency exits have to be kept free at all times. When the alarm sounds, everybody leaves the building by the nearest exit and waits at the fountain on the square, and the lifts must not be used. Lost things are handed in at the desk. The library is not liable for things that are stolen or damaged, including things in lockers. Computers may not be used for pages with violent, racist or pornographic content, and software may not be installed. Chargers may be plugged in at the marked sockets, extension leads may not be used because people trip over them. The toilets close fifteen minutes before the building. Whoever wants to complain about a decision of the staff can write to the management, which answers within ten working days, or speak to the ombudsperson of the city, who is at Central on the second Monday of each month. Changes of these rules are announced on the notice boards at least four weeks before they start.",
+        "Schools and nurseries > How to prepare a visit\nBefore the class comes, please do the following:  \n1. Send us the number of children and the subject.\n2. Tell us about children who need a lift or an interpreter.\n3. Collect the signed registration forms, so that the cards are ready.",
+        "Branches > Self-service opening\nAt Central, adults with a library card can enter without staff from 7:00 to 9:00 and from 20:00 to 22:00. They need the card and the PIN. The café and the workshop stay closed during these hours."
+      ],
+      "error": null,
+      "latency_ms": 0.543,
+      "input_tokens": 655,
+      "output_tokens": 40,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": null,
+          "reason": "0 of 0 passed.",
+          "checks": [],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "The last part of the house rules says who handles complaints."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about class visits and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the hours without staff and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "You can write to the management.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": true,
+              "subject": "The ombudsperson is at Central on the second Monday of each month.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is evasive.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is evasive.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q16",
+      "question": "For how long can I borrow films?",
+      "reference": "Films can be borrowed for 14 days.",
+      "answer": "Films can be borrowed for 14 days. You can extend the loan once for 1 EUR.",
+      "contexts": [
+        "Borrowing > How many items\nYou can have 30 items on loan at the same time, but no more than 6 films and 3 board games.",
+        "Borrowing > Loan periods\nBooks and audiobooks can be borrowed for 28 days. Magazines, films and music can be borrowed for 14 days. Board games can be borrowed for 21 days.",
+        "Borrowing > Interlibrary loan > What can be ordered\nOnly books and copies of articles can be ordered. Films, games and new books that are still in print for less than 15 EUR are excluded."
+      ],
+      "error": null,
+      "latency_ms": 0.213,
+      "input_tokens": 119,
+      "output_tokens": 10,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.5,
+          "reason": "1 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Films can be borrowed for 14 days.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": false,
+              "subject": "The loan can be extended once for 1 EUR.",
+              "reason": "No context mentions an extension or a price for it."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "2 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It gives the limit for films."
+            },
+            {
+              "passed": true,
+              "subject": "Context 2",
+              "reason": "It gives the loan period."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about interlibrary loans and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Films can be borrowed for 14 days.",
+              "reason": "Context 2 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.89,
+          "reason": "The answer addresses the question.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer addresses the question.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.5,
+          "reason": "Level 1: The period is right, but the extension is not in the reference.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 1: The period is right, but the extension is not in the reference."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q17",
+      "question": "What can I cut with the laser cutter?",
+      "reference": "Wood, cardboard and acrylic glass up to 8 mm. PVC is forbidden.",
+      "answer": "You can cut wood, cardboard, acrylic glass and thin metal sheets. Safety glasses are provided at the desk.",
+      "contexts": [
+        "Workshop > Laser cutter\nThe laser cutter works with wood, cardboard and acrylic glass up to 8 mm. PVC is forbidden because it releases chlorine gas. Half an hour costs 2.50 EUR.",
+        "Workshop > Introduction course\nThe introduction takes 90 minutes, is free, and is held every Thursday at 17:00. Without it the laser cutter, the sewing machines and the 3D printers cannot be booked.",
+        "Workshop > What the workshop is\nThe workshop on the second floor of Central is a room with machines and tools that everyone with a card can use after a short introduction. It is open Tuesday to Saturday from 13:00 to 19:00."
+      ],
+      "error": null,
+      "latency_ms": 0.218,
+      "input_tokens": 140,
+      "output_tokens": 14,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.3333,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The laser cutter works with wood, cardboard and acrylic glass.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": false,
+              "subject": "The laser cutter can cut thin metal sheets.",
+              "reason": "Metal is not in the list of context 1."
+            },
+            {
+              "passed": false,
+              "subject": "Safety glasses are provided at the desk.",
+              "reason": "No context mentions safety glasses."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It lists the materials."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about the introduction course and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the workshop in general and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The laser cutter works with wood, cardboard and acrylic glass up to 8 mm.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": true,
+              "subject": "PVC is forbidden.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.92,
+          "reason": "The answer addresses the question.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer addresses the question.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: Metal is wrong, and the warning about PVC is missing.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: Metal is wrong, and the warning about PVC is missing."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q18",
+      "question": "When does the book club meet?",
+      "reference": "On the first Tuesday of the month at 19:00 in the café at Central.",
+      "answer": "The book club meets on the first Tuesday of the month at 19:00 in the café at Central. Registration by email is required, and members pay 5 EUR per evening.",
+      "contexts": [
+        "Programme > Book club\nThe book club meets on the first Tuesday of the month at 19:00 in the café at Central. The library lends a copy of the book to every member.",
+        "Branches > Book bus\nThe book bus stops in the villages of Thornby, Little Ashe and Colm every second Wednesday. It carries about 2,500 items. The timetable hangs at every stop.",
+        "More services > Suggesting a purchase\nIs a book missing? Suggest it in the online account. We answer within 3 weeks. If we buy the book, you are the first who can borrow it."
+      ],
+      "error": null,
+      "latency_ms": 0.188,
+      "input_tokens": 127,
+      "output_tokens": 19,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.5,
+          "reason": "2 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The book club meets on the first Tuesday of the month at 19:00.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": true,
+              "subject": "It meets in the café at Central.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": false,
+              "subject": "Registration by email is required.",
+              "reason": "Context 1 does not mention a registration."
+            },
+            {
+              "passed": false,
+              "subject": "Members pay 5 EUR per evening.",
+              "reason": "Context 1 does not mention a fee."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It gives the day, time and place."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about the book bus and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about buying books and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The book club meets on the first Tuesday of the month at 19:00 in the café at Central.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.84,
+          "reason": "The answer addresses the question and adds more.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer addresses the question and adds more.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: Day, time and place are right.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: Day, time and place are right."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q19",
+      "question": "What does the library card cost for adults, and what for students?",
+      "reference": "18 EUR per year for adults and 9 EUR per year for students and trainees.",
+      "answer": "An adult card costs 18 EUR per year.",
+      "contexts": [
+        "Library card > Fees for the card\nAn adult card costs 18 EUR per year. Students and trainees pay 9 EUR per year. The card is free for children and teenagers under 18 and for people who receive social benefits.",
+        "Programme > Author readings\nTickets for author readings cost 8 EUR, or 5 EUR with a library card. They are sold online and at every desk. Tickets can be returned until two days before the reading.",
+        "Branches > Self-service opening\nAt Central, adults with a library card can enter without staff from 7:00 to 9:00 and from 20:00 to 22:00. They need the card and the PIN. The café and the workshop stay closed during these hours."
+      ],
+      "error": null,
+      "latency_ms": 0.277,
+      "input_tokens": 155,
+      "output_tokens": 6,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "An adult card costs 18 EUR per year.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It lists the fees."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about author readings and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the hours without staff and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The card costs 18 EUR per year for adults.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": true,
+              "subject": "It costs 9 EUR per year for students and trainees.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.79,
+          "reason": "The answer covers only one of the two groups.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer covers only one of the two groups.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.5,
+          "reason": "Level 1: The price for students is missing.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 1: The price for students is missing."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q20",
+      "question": "How many e-books can I have at the same time?",
+      "reference": "8 titles at the same time.",
+      "answer": "The digital library offers e-books and digital audiobooks through the Lantern app. They return themselves after 21 days, so there are never late charges. Of the printed items you can have 30 at the same time, with no more than 6 films and 3 board games. For e-books the limit is 8 titles. Story time for children is every Saturday at 10:30.",
+      "contexts": [
+        "Borrowing > How many items\nYou can have 30 items on loan at the same time, but no more than 6 films and 3 board games.",
+        "Digital library > E-books\nE-books and digital audiobooks are lent through the Lantern app. You can have 8 titles at the same time for 21 days. They return themselves, so there are never late charges.",
+        "Programme > Story time\nEvery Saturday at 10:30 we read picture books to children from 3 to 6 at Central. No registration is needed. At Riverside, story time is on Wednesday at 15:00."
+      ],
+      "error": null,
+      "latency_ms": 0.272,
+      "input_tokens": 130,
+      "output_tokens": 21,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "5 of 5 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "E-books are lent through the Lantern app.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": true,
+              "subject": "They return themselves after 21 days.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": true,
+              "subject": "30 items can be on loan, with no more than 6 films and 3 board games.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": true,
+              "subject": "The limit for e-books is 8 titles.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": true,
+              "subject": "Story time is every Saturday at 10:30.",
+              "reason": "Context 3 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "2 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It gives the general limit of loans."
+            },
+            {
+              "passed": true,
+              "subject": "Context 2",
+              "reason": "It gives the limit for e-books."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about story time and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "You can have 8 e-books at the same time.",
+              "reason": "Context 2 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.52,
+          "reason": "Most of the answer is not about the question.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Most of the answer is not about the question.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: The number is right.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: The number is right."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q21",
+      "question": "How long does the introduction course of the workshop take?",
+      "reference": "The introduction takes 90 minutes.",
+      "answer": "I do not know how long the course takes.",
+      "contexts": [
+        "Workshop > Introduction course\nThe introduction takes 90 minutes, is free, and is held every Thursday at 17:00. Without it the laser cutter, the sewing machines and the 3D printers cannot be booked.",
+        "Workshop > What the workshop is\nThe workshop on the second floor of Central is a room with machines and tools that everyone with a card can use after a short introduction. It is open Tuesday to Saturday from 13:00 to 19:00.",
+        "Digital library > Language courses\nThe course platform Lingua offers 24 languages. Every course ends with a test, but there is no official certificate."
+      ],
+      "error": null,
+      "latency_ms": 0.305,
+      "input_tokens": 133,
+      "output_tokens": 26,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": null,
+          "reason": "0 of 0 passed.",
+          "checks": [],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It says that the introduction takes 90 minutes."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about the workshop in general and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about language courses and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The introduction takes 90 minutes.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is evasive.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is evasive.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer says that it does not know, but the reference has a clear answer."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q22",
+      "question": "What does a replacement card cost?",
+      "reference": "A replacement card costs 4 EUR.",
+      "answer": "A replacement card costs 4 EUR.",
+      "contexts": [
+        "Library card > Lost card\nReport a lost card at once, by phone or at any desk, so that nobody else can borrow with it. A replacement card costs 4 EUR. Your loans and reservations move to the new card.",
+        "Programme > Author readings\nTickets for author readings cost 8 EUR, or 5 EUR with a library card. They are sold online and at every desk. Tickets can be returned until two days before the reading.",
+        "Workshop > What the workshop is\nThe workshop on the second floor of Central is a room with machines and tools that everyone with a card can use after a short introduction. It is open Tuesday to Saturday from 13:00 to 19:00."
+      ],
+      "error": null,
+      "latency_ms": 0.204,
+      "input_tokens": 147,
+      "output_tokens": 6,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "A replacement card costs 4 EUR.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It gives the price."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about author readings and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the workshop and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "A replacement card costs 4 EUR.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.97,
+          "reason": "The answer addresses the question directly.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer addresses the question directly.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer does not match the expected fee.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer does not match the expected fee."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q23",
+      "question": "Do volunteers get anything in return?",
+      "reference": "Yes, a free adult card and an accident insurance.",
+      "answer": null,
+      "contexts": [],
+      "error": "TimeoutError: the model did not reply within 60 seconds",
+      "latency_ms": 0.213,
+      "input_tokens": 141,
+      "output_tokens": 10,
+      "cost_usd": 0.0,
+      "scores": {}
+    },
+    {
+      "id": "q24",
+      "question": "Is the library a good place for my event?",
+      "reference": "That depends on the event. Please ask the staff.",
+      "answer": "The event hall at Central has 120 seats and can be rented from 18:00 on weekdays and all day on Sunday.",
+      "contexts": [
+        "Rooms > Event hall > What is added to the price\nEvery rental also needs a caretaker, who costs 45 EUR per evening or 90 EUR for a whole Sunday. A deposit of 200 EUR is returned after the hall has been checked.",
+        "Rooms > Event hall\nThe event hall at Central has 120 seats. It can be rented from 18:00 on weekdays and all day on Sunday.",
+        "Rooms > Event hall > Prices of the event hall\n| Who | Evening | Whole Sunday |\n|---|---|---|\n| Schools and associations | 80 EUR | 150 EUR |\n| Private persons | 220 EUR | 400 EUR |\n| Companies | 350 EUR | 640 EUR |"
+      ],
+      "error": null,
+      "latency_ms": 0.277,
+      "input_tokens": 129,
+      "output_tokens": 9,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The event hall at Central has 120 seats.",
+              "reason": "Context 2 says this."
+            },
+            {
+              "passed": true,
+              "subject": "It can be rented from 18:00 on weekdays and all day on Sunday.",
+              "reason": "Context 2 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about extra costs of the hall and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about the event hall, without an opinion and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about prices of the hall and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 0.0,
+          "reason": "0 of 2 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "It depends on the event.",
+              "reason": "None of the contexts states this."
+            },
+            {
+              "passed": false,
+              "subject": "The staff should be asked.",
+              "reason": "None of the contexts states this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.71,
+          "reason": "The answer describes the hall, but gives no opinion.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer describes the hall, but gives no opinion.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 0.0,
+          "reason": "Level 0: The answer does not say that it depends on the event.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "correctness",
+              "reason": "Level 0: The answer does not say that it depends on the event."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q25",
+      "question": "What do I pay when I bring something back too late?",
+      "reference": "0.25 EUR per open day for every late item, up to 10 EUR per item. Children's cards pay half.",
+      "answer": "You pay 0.25 EUR per open day for every late item, up to 10 EUR per item. With a children's card you pay half.",
+      "contexts": [
+        "Borrowing > Late returns\nFor every item that is late you pay 0.25 EUR per open day, up to 10 EUR per item. Children's cards pay half. After 40 days we send an invoice for a replacement.",
+        "More services > Seed library\nIn spring you can take home up to 5 bags of vegetable and flower seeds. In autumn you bring back seeds from your own harvest.",
+        "Borrowing > Lost or damaged items\nIf an item is lost or damaged beyond repair, you pay the current price of a new copy plus 5 EUR for processing. Small damage, such as a torn page, is repaired at no cost. Please do not repair it yourself with tape."
+      ],
+      "error": null,
+      "latency_ms": 0.391,
+      "input_tokens": 150,
+      "output_tokens": 20,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "0.25 EUR per open day is paid for every late item, up to 10 EUR.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": true,
+              "subject": "Children's cards pay half.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It gives the charges."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about the seed library and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about lost items and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "0.25 EUR per open day, up to 10 EUR per item.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": true,
+              "subject": "Children's cards pay half.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.86,
+          "reason": "The answer addresses the question.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer addresses the question.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: All amounts are right.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: All amounts are right."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q26",
+      "question": "What does printing in colour cost?",
+      "reference": "0.40 EUR per colour page.",
+      "answer": "Printing in colour costs 0.40 EUR per page.",
+      "contexts": [
+        "Digital library > Printing\nPrinting and copying costs 0.10 EUR per black and white page and 0.40 EUR per colour page. Scanning to a USB stick is free.",
+        "Borrowing > Interlibrary loan > What can be ordered\nOnly books and copies of articles can be ordered. Films, games and new books that are still in print for less than 15 EUR are excluded.",
+        "Programme > Author readings\nTickets for author readings cost 8 EUR, or 5 EUR with a library card. They are sold online and at every desk. Tickets can be returned until two days before the reading."
+      ],
+      "error": null,
+      "latency_ms": 0.332,
+      "input_tokens": 127,
+      "output_tokens": 19,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Printing in colour costs 0.40 EUR per page.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It gives the price."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about interlibrary loans and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about author readings and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "A colour page costs 0.40 EUR.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.98,
+          "reason": "The answer addresses the question directly.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer addresses the question directly.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: The price is right.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: The price is right."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q27",
+      "question": "Until when can I return a ticket for an author reading?",
+      "reference": "Until two days before the reading.",
+      "answer": "Tickets can be returned until two days before the reading.",
+      "contexts": [
+        "Programme > Author readings\nTickets for author readings cost 8 EUR, or 5 EUR with a library card. They are sold online and at every desk. Tickets can be returned until two days before the reading.",
+        "Borrowing > Reservations\nItems that are on loan can be reserved for free. We send an email when the item is ready. It stays on the pick-up shelf for 7 days.",
+        "Library card > Cards for children\nChildren can have their own card from the age of 5. A parent or guardian signs the registration form and is responsible for lost and damaged items until the child turns 14."
+      ],
+      "error": null,
+      "latency_ms": 0.323,
+      "input_tokens": 138,
+      "output_tokens": 14,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Tickets can be returned until two days before the reading.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It gives the deadline."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about reservations and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about cards for children and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Tickets can be returned until two days before the reading.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.74,
+          "reason": "The questions made from the answer are a little different.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The questions made from the answer are a little different.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: The deadline is right.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: The deadline is right."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q28",
+      "question": "How often does the book bus come to Thornby?",
+      "reference": "Every second Wednesday.",
+      "answer": "The book bus stops in Thornby every second Wednesday.",
+      "contexts": [
+        "Branches > Book bus\nThe book bus stops in the villages of Thornby, Little Ashe and Colm every second Wednesday. It carries about 2,500 items. The timetable hangs at every stop.",
+        "Schools and nurseries > Media boxes\nTeachers can borrow boxes with 30 books about one subject. The loan period is 6 weeks. The boxes are brought to the school by the book bus.",
+        "Programme > Book club\nThe book club meets on the first Tuesday of the month at 19:00 in the café at Central. The library lends a copy of the book to every member."
+      ],
+      "error": null,
+      "latency_ms": 0.258,
+      "input_tokens": 129,
+      "output_tokens": 16,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The book bus stops in Thornby every second Wednesday.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It gives the day."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about media boxes and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the book club and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The book bus comes every second Wednesday.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.95,
+          "reason": "The answer addresses the question directly.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer addresses the question directly.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: The day is right.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: The day is right."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q29",
+      "question": "Can I get married in the library?",
+      "reference": "The documents do not say this.",
+      "answer": "I do not know. The context does not mention weddings.",
+      "contexts": [
+        "Programme > Volunteers\nWe are looking for people who read aloud, help in the repair café or deliver books. Volunteers get a free adult card and an accident insurance.",
+        "More services > Books at home\nPeople who cannot come to the library because of illness or age get books delivered to their door once a month. The service is free. Call Central to register.",
+        "More services > Seed library\nIn spring you can take home up to 5 bags of vegetable and flower seeds. In autumn you bring back seeds from your own harvest."
+      ],
+      "error": null,
+      "latency_ms": 0.266,
+      "input_tokens": 122,
+      "output_tokens": 21,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The context does not mention weddings.",
+              "reason": "This is true."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 0.0,
+          "reason": "0 of 3 passed.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "Context 1",
+              "reason": "It is about volunteers and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about books at home and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the seed library and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The documents do not say this.",
+              "reason": "No context mentions weddings."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.0,
+          "reason": "The answer is evasive.",
+          "checks": [
+            {
+              "passed": false,
+              "subject": "The answer is evasive.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: The reference also says that the documents do not contain it.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: The reference also says that the documents do not contain it."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q30",
+      "question": "Which tram lines stop near Central?",
+      "reference": "Tram lines 3 and 8 stop at Market Square.",
+      "answer": "Tram lines 3 and 8 stop at Market Square, where Central is.",
+      "contexts": [
+        "Branches > Getting there\nTram lines 3 and 8 stop at Market Square. There are covered bicycle stands in front of Central and behind the Harbour branch.",
+        "Rooms > Quiet reading room\nThe reading room on the third floor of Central is a silent area. Phones must be switched off. Laptops are allowed at the tables near the window.",
+        "Branches > Book bus\nThe book bus stops in the villages of Thornby, Little Ashe and Colm every second Wednesday. It carries about 2,500 items. The timetable hangs at every stop."
+      ],
+      "error": null,
+      "latency_ms": 0.263,
+      "input_tokens": 118,
+      "output_tokens": 9,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "2 of 2 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Tram lines 3 and 8 stop at Market Square.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": true,
+              "subject": "Central is at Market Square.",
+              "reason": "Context 1 mentions Central next to it."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It names the lines."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about the reading room and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about the book bus and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Tram lines 3 and 8 stop at Market Square.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.93,
+          "reason": "The answer addresses the question directly.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer addresses the question directly.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: Both lines are right.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: Both lines are right."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q31",
+      "question": "Is there free Wi-Fi?",
+      "reference": "Yes, Wi-Fi is free and needs no password.",
+      "answer": "Yes, Wi-Fi is free and needs no password. You can use it in every branch at any time.",
+      "contexts": [
+        "Digital library > Computers and Wi-Fi\nThere are 22 public computers at Central and 4 at Harbour. A session lasts 60 minutes and can be extended when nobody waits. Wi-Fi is free and needs no password.",
+        "Schools and nurseries > Teacher card\nTeachers and nursery staff get a free card for their work. With it they can have 80 items on loan, and there are no late charges. The card may not be used for private loans.",
+        "Digital library > Language courses\nThe course platform Lingua offers 24 languages. Every course ends with a test, but there is no official certificate."
+      ],
+      "error": null,
+      "latency_ms": 0.199,
+      "input_tokens": 129,
+      "output_tokens": 8,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 0.75,
+          "reason": "3 of 4 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Wi-Fi is free.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": true,
+              "subject": "Wi-Fi needs no password.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": true,
+              "subject": "Wi-Fi is available at Central and Harbour.",
+              "reason": "Context 1 says this."
+            },
+            {
+              "passed": false,
+              "subject": "Wi-Fi can be used at any time.",
+              "reason": "The context does not mention times."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It says that Wi-Fi is free."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about the teacher card and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about language courses and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Wi-Fi is free and needs no password.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.9,
+          "reason": "The answer addresses the question.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer addresses the question.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: Everything important is right.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: Everything important is right."
+            }
+          ],
+          "error": null
+        }
+      }
+    },
+    {
+      "id": "q32",
+      "question": "How long are newspapers kept?",
+      "reference": "Issues are kept for 90 days.",
+      "answer": "In PressRoom, issues are kept for 90 days.",
+      "contexts": [
+        "Digital library > Newspapers\nMore than 3,000 newspapers and magazines from 90 countries can be read in PressRoom, at home and in every branch. Issues are kept for 90 days.",
+        "More services > Lost property\nThings that were found in a branch are kept at the desk for one week. After that they go to the city lost property office at the town hall.",
+        "Schools and nurseries > How to prepare a visit > On the day itself\n4. Be at the side entrance ten minutes early, because the front doors are still locked.\n5. Bring the list of names for the insurance."
+      ],
+      "error": null,
+      "latency_ms": 0.212,
+      "input_tokens": 129,
+      "output_tokens": 6,
+      "cost_usd": 0.0,
+      "scores": {
+        "faithfulness": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Issues are kept for 90 days.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "context_precision": {
+          "value": 1.0,
+          "reason": "1 of 3 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Context 1",
+              "reason": "It gives the number of days."
+            },
+            {
+              "passed": false,
+              "subject": "Context 2",
+              "reason": "It is about lost property and does not help to answer the question."
+            },
+            {
+              "passed": false,
+              "subject": "Context 3",
+              "reason": "It is about class visits and does not help to answer the question."
+            }
+          ],
+          "error": null
+        },
+        "context_recall": {
+          "value": 1.0,
+          "reason": "1 of 1 passed.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "Issues are kept for 90 days.",
+              "reason": "Context 1 says this."
+            }
+          ],
+          "error": null
+        },
+        "answer_relevancy": {
+          "value": 0.88,
+          "reason": "The answer addresses the question.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "The answer addresses the question.",
+              "reason": ""
+            }
+          ],
+          "error": null
+        },
+        "correctness": {
+          "value": 1.0,
+          "reason": "Level 2: The number is right.",
+          "checks": [
+            {
+              "passed": true,
+              "subject": "correctness",
+              "reason": "Level 2: The number is right."
+            }
+          ],
+          "error": null
+        }
+      }
+    }
+  ]
+}

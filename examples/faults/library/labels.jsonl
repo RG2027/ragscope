@@ -1,0 +1,32 @@
+{"id": "q01", "cause": "not_in_documents", "why": "The documents only know printers for plastic filament at Central. Nothing about resin."}
+{"id": "q02", "cause": "not_in_documents", "why": "No document mentions car parking."}
+{"id": "q03", "cause": "not_in_documents", "why": "The number is on a web page that was never added to the documents. Only the number of Central is there."}
+{"id": "q04", "cause": "not_retrieved", "why": "The question shares no word with the section about 3D printing."}
+{"id": "q05", "cause": "not_retrieved", "why": "The question says film and wedding, the section says VHS tapes and digital files."}
+{"id": "q06", "cause": "not_retrieved", "why": "The question says membership and everything you know about me, the section says registration and personal data."}
+{"id": "q07", "cause": "ranked_too_low", "why": "The right section is at rank 9, behind sections that share more small words with the question."}
+{"id": "q08", "cause": "ranked_too_low", "why": "The section about musical instruments is at rank 14, behind many sections about loans."}
+{"id": "q09", "cause": "ranked_too_low", "why": "The reading room is at rank 7, the model gets only 3 sections."}
+{"id": "q10", "cause": "ranked_too_low", "why": "The right section is sent to the model, but a useless one comes first. The answer is still right."}
+{"id": "q11", "cause": "bad_chunking", "why": "The list of five steps is cut into two sections. Only the first one is sent."}
+{"id": "q12", "cause": "bad_chunking", "why": "The price table and the extra costs belong together, but they are two sections. The table is not sent."}
+{"id": "q13", "cause": "bad_chunking", "why": "That films are excluded stands in a small section of its own, away from the section about the order."}
+{"id": "q14", "cause": "bad_chunking", "why": "The rule is one half sentence in a chunk of almost 3,000 characters."}
+{"id": "q15", "cause": "bad_chunking", "why": "The rule is at the end of a chunk of almost 3,000 characters."}
+{"id": "q16", "cause": "made_up", "why": "The renewal and its price are invented. The documents say that films cannot be renewed."}
+{"id": "q17", "cause": "made_up", "why": "Metal and the safety glasses are invented."}
+{"id": "q18", "cause": "made_up", "why": "The fee and the registration are invented."}
+{"id": "q19", "cause": "incomplete_or_off_topic", "why": "The price for students is in the context, but the answer leaves it out."}
+{"id": "q20", "cause": "incomplete_or_off_topic", "why": "The number is right, but it drowns in facts that nobody asked for."}
+{"id": "q21", "cause": "incomplete_or_off_topic", "why": "The first context has the answer, but the model says that it does not know."}
+{"id": "q22", "cause": "unclear", "why": "The judge is wrong: the answer is the same as the reference and still gets level 0."}
+{"id": "q23", "cause": "unclear", "why": "The model did not reply in time, so there is no answer to look at."}
+{"id": "q24", "cause": "unclear", "why": "The reference is an opinion. There is no fact that could be followed."}
+{"id": "q25", "cause": "ok", "why": "Healthy."}
+{"id": "q26", "cause": "ok", "why": "Healthy."}
+{"id": "q27", "cause": "ok", "why": "Healthy, but the judge finds the relevancy only just good enough."}
+{"id": "q28", "cause": "ok", "why": "Healthy."}
+{"id": "q29", "cause": "ok", "why": "The model is right to say that it does not know. The scores for relevancy and precision are 0 all the same."}
+{"id": "q30", "cause": "ok", "why": "Healthy."}
+{"id": "q31", "cause": "ok", "why": "Healthy. The answer has one harmless extra word that the judge does not find in the context."}
+{"id": "q32", "cause": "ok", "why": "Healthy."}

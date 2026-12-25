@@ -1,0 +1,20 @@
+name: heldout
+dataset: golden.jsonl
+
+llm: {provider: fake}
+embedding: {provider: local, model: BAAI/bge-small-en-v1.5}  # free, runs on this computer
+
+pipeline:
+  documents: docs
+  chunker: {name: markdown, chunk_size: 2400, chunk_overlap: 0}
+  retriever: {name: vector}
+  top_k: 4
+
+metrics: [faithfulness, answer_relevancy, context_precision, context_recall]
+rubrics:
+  correctness:
+    question: Does the answer say the same as the reference?
+    levels:
+      0: Wrong, or it misses the point.
+      1: Partly right, or an important detail is missing.
+      2: Everything important is right, and nothing contradicts the reference.

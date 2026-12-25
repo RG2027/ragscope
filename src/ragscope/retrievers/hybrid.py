@@ -25,8 +25,12 @@ class HybridRetriever:
             search.index(chunks)
 
     def search(self, question: str, top_k: int) -> list[Chunk]:
+        found = [search.search(question, max(self._depth, top_k)) for search in self._searches]
         scores: dict[Chunk, float] = defaultdict(float)
-        for search in self._searches:
-            for rank, chunk in enumerate(search.search(question, max(self._depth, top_k)), start=1):
+        for chunks in found:
+            for rank, chunk in enumerate(chunks[: self._depth], start=1):
                 scores[chunk] += 1 / (self._rrf_k + rank)
-        return sorted(scores, key=scores.__getitem__, reverse=True)[:top_k]
+        merged = sorted(scores, key=scores.__getitem__, reverse=True)
+        # Chunks below `depth` only fill up the end, so a larger top_k never changes the first results.
+        rest = [chunk for chunks in found for chunk in chunks[self._depth :]]
+        return list(dict.fromkeys([*merged, *rest]))[:top_k]

@@ -6,7 +6,6 @@ its quote really is in the piece, which catches invented facts. A person still h
 
 import asyncio
 import json
-import re
 from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
@@ -16,6 +15,7 @@ from pydantic import BaseModel
 from ragscope import registry
 from ragscope.config import Config, JudgeConfig
 from ragscope.dataset import GoldenItem, Text
+from ragscope.evidence import plain
 from ragscope.judge import Judge
 from ragscope.pipeline import load_documents
 from ragscope.runner import Usage
@@ -135,12 +135,12 @@ def _check(
         if isinstance(drafts, RagscopeError):
             continue
         for draft in drafts:
-            if _words(draft.quote) not in _words(chunk.text):
+            if plain(draft.quote) not in plain(chunk.text):
                 rejected.append(f"{draft.question} (its quote is not in {chunk.source})")
-            elif _words(draft.question) in seen:
+            elif plain(draft.question) in seen:
                 rejected.append(f"{draft.question} (asked twice)")
             else:
-                seen.add(_words(draft.question))
+                seen.add(plain(draft.question))
                 items.append(
                     GoldenItem(
                         id=f"syn-{len(items) + 1:03}",
@@ -151,8 +151,3 @@ def _check(
                     )
                 )
     return items, rejected
-
-
-def _words(text: str) -> str:
-    """Only the words count, not markup or line breaks. The outer spaces prevent matches inside a word."""
-    return " ".join(["", *re.findall(r"\w+", text.lower()), ""])

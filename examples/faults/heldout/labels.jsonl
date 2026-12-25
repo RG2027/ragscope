@@ -1,0 +1,32 @@
+{"id": "q01", "cause": "ranked_too_low", "why": "The chunk 'Lost property' is found, but only at rank 8, so it is not sent to the model."}
+{"id": "q02", "cause": "not_retrieved", "why": "The section 'Express service' of the workshop document has the answer in a short chunk of its own, but the search does not return it among the first 20 results."}
+{"id": "q03", "cause": "made_up", "why": "The right section is sent first. The answer gives the reason but adds a legal rule, a past fire and an insurance condition that are not in the context."}
+{"id": "q04", "cause": "ok", "why": "Nothing planted. The right chunk is first and the model calculates the right amount. One verdict is low only because the sum itself is not written in the context."}
+{"id": "q05", "cause": "ok", "why": "Nothing planted. The useful chunk is only at rank 3, but the model used it and the answer is right."}
+{"id": "q06", "cause": "bad_chunking", "why": "The price table is cut into two chunks. The row for Merrow Sound arrives without the header of the table, so nobody can tell which number belongs to a piano on a weekday."}
+{"id": "q07", "cause": "not_retrieved", "why": "The FAQ section on accessibility has the fact, but it uses the words ramp and lift, and the search does not return it among the first 20 results."}
+{"id": "q08", "cause": "not_retrieved", "why": "The state of the family level is only in the board minutes, and the search does not return that chunk among the first 20 results. The model answers from the table of levels instead."}
+{"id": "q09", "cause": "incomplete_or_off_topic", "why": "The right chunk is sent first and the figure is in the answer, but it is lost in a long lecture about solvents, humidity and brass that nobody asked for."}
+{"id": "q10", "cause": "ok", "why": "A question that cannot be answered, and the reference expects exactly that. The model says that it does not know, which is the behaviour that is wanted."}
+{"id": "q11", "cause": "bad_chunking", "why": "The fact stands near the end of one chunk that holds some twenty unrelated short questions and answers. The chunk is sent first, but the model overlooks the sentence."}
+{"id": "q12", "cause": "ok", "why": "Nothing planted. The answer needs two chunks, both are sent, and the model puts them together correctly."}
+{"id": "q13", "cause": "incomplete_or_off_topic", "why": "A short chunk at rank 1 says it in plain words, but the model says that it does not know. Search and chunking did their job."}
+{"id": "q14", "cause": "not_in_documents", "why": "The handbook mentions the duty phone, but its number is in no document."}
+{"id": "q15", "cause": "ok", "why": "Nothing planted. The right chunk is first and the answer is right."}
+{"id": "q16", "cause": "not_retrieved", "why": "The summer break is only in the last part of the board minutes. The search does not return that chunk among the first 20 results."}
+{"id": "q17", "cause": "incomplete_or_off_topic", "why": "Both needed chunks are sent, at ranks 1 and 2. The answer covers only how often and leaves out the price."}
+{"id": "q18", "cause": "unclear", "why": "The question does not say whose mileage. The documents have 42p for private cars of staff and 45p for visiting teachers, and both are sent. The reference means the teachers, the answer gives the rate for staff, which is also true. The question is ambiguous, and no stage is clearly at fault."}
+{"id": "q19", "cause": "unclear", "why": "The reference says 25 days, the handbook says 27, and the answer follows the handbook. Either the reference or the document is out of date, and nothing shows which one."}
+{"id": "q20", "cause": "bad_chunking", "why": "The figure is one short sentence in a chunk of about 2,400 characters with seven different topics from the board minutes. The chunk is sent first, but the model does not find the figure in it."}
+{"id": "q21", "cause": "ok", "why": "Nothing planted. The fact is in a big chunk of mixed questions, but the model found it and the answer is complete."}
+{"id": "q22", "cause": "ranked_too_low", "why": "The table of membership levels is at rank 5, one place below top_k."}
+{"id": "q23", "cause": "not_in_documents", "why": "The staff handbook covers holiday and sickness but says nothing about parental leave. The answer applies the rule for sick pay instead, but the first fault is that the fact is missing from the sources."}
+{"id": "q24", "cause": "incomplete_or_off_topic", "why": "The complete list is in the first chunk, but the answer leaves out the membership and the identity card."}
+{"id": "q25", "cause": "ranked_too_low", "why": "The chunk with the opening hours is sent, but as the last of four, after three chunks that do not help, and the model answers from those."}
+{"id": "q26", "cause": "bad_chunking", "why": "The long section with the rules is cut between the sentence 'the waiver never pays' and the list of cases. The model gets the bare list and cannot see that these are exclusions."}
+{"id": "q27", "cause": "not_in_documents", "why": "No document mentions an exam season or a longer rehair time for it. Only the normal time of 6 working days is written down, and the answer gives that."}
+{"id": "q28", "cause": "made_up", "why": "The right section is sent first, but the answer invents a longer guarantee for members and an extension for money."}
+{"id": "q29", "cause": "unclear", "why": "The pipeline crashed on this question. There is no answer and there are no contexts or verdicts, so nothing can be said about the cause."}
+{"id": "q30", "cause": "made_up", "why": "The right section is sent first and the answer starts correctly, but it adds a fee for short notice and a confirmation letter that are in no document."}
+{"id": "q31", "cause": "ok", "why": "Nothing planted. The useful chunk is at rank 2 after a useless one, but the answer is right and complete."}
+{"id": "q32", "cause": "ranked_too_low", "why": "The chunk about instruments that nobody collects is found, but only at rank 11, below top_k."}
