@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ragscope: {{ labels | join(" vs ") }}</title>
+<style>
+:root { color-scheme: light dark; --text: #1d2329; --muted: #5a6570; --page: #fff; --panel: #f4f6f8;
+  --line: #d9dee3; --better: #11734b; --worse: #b3261e; --note: #fff4d6; }
+@media (prefers-color-scheme: dark) { :root { --text: #e6e9ec; --muted: #a0aab4; --page: #14181c; --panel: #1d2328;
+  --line: #343c44; --better: #5fd0a0; --worse: #ff9a90; --note: #3a3013; } }
+body { margin: 0 auto; max-width: 68rem; padding: 2rem 1rem 4rem; background: var(--page); color: var(--text);
+  font: 16px/1.5 system-ui, sans-serif; overflow-wrap: anywhere; }
+h1 { font-size: 1.6rem; margin: 0; } h2 { font-size: 1.2rem; margin: 2.5rem 0 .75rem; } h3 { font-size: 1rem; margin: 1.25rem 0 .25rem; }
+p { margin: .4rem 0; } .muted { color: var(--muted); }
+.note { background: var(--note); border-radius: 6px; padding: .6rem .8rem; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid var(--line); padding: .45rem .7rem; text-align: left; vertical-align: top;
+  overflow-wrap: break-word; }
+.numbers td, .numbers th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th { font-weight: 600; white-space: nowrap; } .better { color: var(--better); } .worse { color: var(--worse); }
+.question { border: 1px solid var(--line); border-radius: 6px; margin: .5rem 0; padding: .6rem .9rem; }
+summary { cursor: pointer; } .question > summary { font-weight: 600; }
+.chips { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.reasons td:nth-child(-n+2) { white-space: nowrap; } .reasons td:last-child { min-width: 16rem; } ul { margin: .3rem 0; padding-left: 1.2rem; }
+blockquote { background: var(--panel); border-radius: 6px; margin: .4rem 0; padding: .5rem .8rem; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>ragscope report</h1>
+<p class="muted">{{ runs[0].dataset.name }} {{ runs[0].dataset.version }}, {{ runs[0].dataset.questions }} questions.
+Judge: {{ runs[0].judge or "none" }}.</p>
+{% for warning in warnings %}
+<p class="note">{{ warning }}</p>
+{% endfor %}
+
+<h2>Summary</h2>
+<div class="scroll"><table class="numbers">
+<tr><th></th>{% for label in labels %}<th scope="col">{{ label }}</th>{% endfor %}</tr>
+{% for row in rows %}
+<tr><th scope="row">{{ row.label }}</th>{% for cell in row.cells %}<td>{{ cell.text }}{% if cell.change %} <span class="{{ cell.trend }}">{{ cell.change }}</span>{% endif %}</td>{% endfor %}</tr>
+{% endfor %}
+</table></div>
+<p class="muted">Runs: {{ runs | map(attribute="id") | join(", ") }}</p>
+
+{% if settings %}
+<h2>Settings that differ</h2>
+<div class="scroll"><table>
+<tr><th></th>{% for label in labels %}<th scope="col">{{ label }}</th>{% endfor %}</tr>
+{% for row in settings %}
+<tr><th scope="row">{{ row.label }}</th>{% for cell in row.cells %}<td>{{ cell }}</td>{% endfor %}</tr>
+{% endfor %}
+</table></div>
+{% endif %}
+
+<h2>Questions, lowest scores first</h2>
+{% for question in questions %}
+<details class="question">
+<summary>{{ question.first.question }}
+{% for label, item in question.results %}
+<br><span class="chips">{{ label }}: {% if item.error %}no answer{% else %}{% for name, score in item.scores.items() %}{{ name }} {{ "not scored" if score.value is none else "%.2f" | format(score.value) }}{{ ", " if not loop.last }}{% endfor %}{% endif %}</span>
+{% endfor %}
+</summary>
+<p><b>Reference:</b> {{ question.first.reference }}</p>
+{% for label, item in question.results %}
+<h3>{{ label }}</h3>
+{% if item.error %}
+<p class="worse">No answer. {{ item.error }}</p>
+{% else %}
+<p>{{ item.answer }}</p>
+{% if item.scores %}
+<div class="scroll"><table class="reasons">
+<tr><th scope="col">Metric</th><th scope="col">Score</th><th scope="col">Why</th></tr>
+{% for name, score in item.scores.items() %}
+<tr><td>{{ name }}</td><td>{{ "not scored" if score.value is none else "%.2f" | format(score.value) }}</td>
+<td>{{ score.error or score.reason }}{% if score.checks %}<ul>{% for check in score.checks %}<li><b class="{{ 'better' if check.passed else 'worse' }}">{{ "Passed" if check.passed else "Not passed" }}:</b> {{ check.subject }} <span class="muted">{{ check.reason }}</span></li>{% endfor %}</ul>{% endif %}</td></tr>
+{% endfor %}
+</table></div>
+{% endif %}
+<details><summary class="muted">{{ item.contexts | length }} contexts</summary>
+{% for context in item.contexts %}
+<blockquote>{{ context }}</blockquote>
+{% endfor %}
+</details>
+{% endif %}
+{% endfor %}
+</details>
+{% endfor %}
+</body>
+</html>

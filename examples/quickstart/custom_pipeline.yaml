@@ -1,0 +1,8 @@
+# Evaluate your own pipeline instead of the built-in one:
+#   ragscope run examples/quickstart/custom_pipeline.yaml
+
+name: custom-pipeline
+dataset: golden.jsonl
+
+pipeline:
+  target: pipeline.py:answer

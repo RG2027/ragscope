@@ -1,0 +1,43 @@
+# Compare chunking, search and re-ranking side by side, without an API key:
+#   ragscope benchmark examples/quickstart/benchmark.yaml
+#
+# `base` is this config without changes. Every variant replaces the settings it names and keeps the rest.
+# A run with real models costs as much as one `ragscope run` per variant, plus one for the base.
+
+name: quickstart-benchmark
+dataset: golden.jsonl
+
+llm:
+  provider: fake
+embedding:
+  provider: fake
+
+pipeline:
+  documents: docs
+  chunker: {name: recursive, chunk_size: 500, chunk_overlap: 50}
+  retriever: {name: vector}
+  top_k: 4
+
+metrics: [faithfulness, answer_relevancy, context_precision, context_recall]
+
+benchmark:
+  variants:
+    # Chunking
+    small-chunks:
+      pipeline: {chunker: {name: recursive, chunk_size: 150, chunk_overlap: 20}}
+    markdown-chunks:
+      pipeline: {chunker: {name: markdown}}
+    # Search
+    bm25:
+      pipeline: {retriever: {name: bm25}}
+    hybrid:
+      pipeline: {retriever: {name: hybrid}}
+    # Re-ranking: BM25 finds 20 chunks, embeddings choose the best 4 of them.
+    reranked:
+      pipeline: {retriever: {name: bm25}, reranker: {name: embedding}, candidates: 20}
+
+    # Local models are free, but need `pip install "ragscope[local]"` and download a model on first use:
+    # local-embeddings:
+    #   embedding: {provider: local, model: BAAI/bge-small-en-v1.5}
+    # local-reranker:
+    #   pipeline: {reranker: {name: cross_encoder}, candidates: 20}

@@ -1,0 +1,48 @@
+# First run without an API key:
+#   ragscope run examples/quickstart/config.yaml
+# All paths are relative to this file.
+
+name: quickstart
+dataset: golden.jsonl
+
+# `fake` needs no key and costs nothing. It checks the setup, not the answer quality.
+# For real answers, put your key in .env and use an OpenAI-compatible model:
+#   llm:
+#     provider: openai
+#     model: <model name of your provider>
+#     price: {input_per_1m: <USD>, output_per_1m: <USD>}   # optional, used for the cost
+llm:
+  provider: fake
+embedding:
+  provider: fake
+
+pipeline:
+  documents: docs
+  chunker: {name: recursive, chunk_size: 500, chunk_overlap: 50}
+  retriever: {name: vector}
+  top_k: 4
+
+# The judge that scores the answers uses the same models, unless you add a `judge:` section.
+metrics: [faithfulness, answer_relevancy, context_precision, context_recall]
+
+# Your own checks. The judge picks one level for every answer and says why. The best level counts as 1.
+rubrics:
+  correctness:
+    question: Does the answer say the same as the reference?
+    levels:
+      0: Wrong, or it misses the point.
+      1: Partly right, or an important detail is missing.
+      2: Everything important is right, and nothing contradicts the reference.
+
+# Checked by `ragscope gate`. These numbers belong to the fake models and only show how the gate works.
+gate:
+  thresholds:
+    faithfulness: 0.9
+    context_recall: 0.7
+  baseline: baseline.json
+  max_drop: 0.05
+
+# Used by `ragscope generate`: writes test questions from the documents above.
+generate:
+  questions: 10
+  output: runs/synthetic.jsonl  # Git ignores this folder. Move the file next to golden.jsonl to keep it.

@@ -1,0 +1,42 @@
+name: Bug report
+description: Something does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. **Remove API keys and private data** before you paste a config or a trace.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it
+      description: "The command you ran. If you can, repeat the problem with `provider: fake`, so everyone can try it without a key."
+      placeholder: |
+        1. ragscope run examples/quickstart/config.yaml
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Your config
+      render: yaml
+  - type: textarea
+    id: output
+    attributes:
+      label: The output or error message
+      render: text
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: The output of `ragscope --version` and `python --version`, and your operating system
+      placeholder: ragscope 0.1.0, Python 3.12.4, Windows 11
+    validations:
+      required: true

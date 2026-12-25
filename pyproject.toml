@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ragscope"
+version = "0.1.0.dev0"
+description = "Evaluate, benchmark and trace RAG pipelines, so every prompt or retriever change is measured, not guessed."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["rag", "evaluation", "benchmark", "llm", "tracing"]
+dependencies = [
+    "instructor==1.18.0",
+    "jinja2>=3.1.6,<4",
+    "langchain==1.7.1",
+    "langchain-community==0.4.2",
+    "langchain-core==1.9.6",
+    "langchain-openai==1.8.11",
+    "langchain-text-splitters==1.2.0",
+    "langsmith==0.18.3",
+    "openai==3.76.1",
+    "pydantic>=2.14,<3",
+    "python-dotenv>=1.0,<2",
+    "pyyaml>=6.0.2,<7",
+    "qdrant-client==1.21.0",
+    "ragas==0.4.4",
+    "typer==0.29.5",
+]
+
+[project.optional-dependencies]
+# Embeddings and re-ranking on your own machine, without an API.
+local = ["fastembed==0.10.0"]
+# The HTTP service, `ragscope serve`.
+api = ["fastapi==0.168.4", "uvicorn==0.58.0"]
+dev = ["ragscope[api]", "pytest==9.2.0", "ruff==0.17.8"]
+
+[project.scripts]
+ragscope = "ragscope.cli:app"
+
+[project.urls]
+Repository = "https://github.com/RG2027/ragscope"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ragscope"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+# Raised by RAGAS itself when it is imported.
+filterwarnings = ["ignore:`langchain-community` is being sunset:DeprecationWarning"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

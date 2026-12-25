@@ -1,0 +1,53 @@
+# Runs without an API key and without cost: all model replies are fake.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, python: "3.11"}
+          - {os: ubuntu-latest, python: "3.12"}
+          - {os: ubuntu-latest, python: "3.13"}
+          - {os: windows-latest, python: "3.12"}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: pytest
+
+  example-gate:
+    name: Example gate and benchmark (fake models)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: pip install -e .
+      - run: ragscope run examples/quickstart/config.yaml
+      - run: ragscope gate examples/quickstart/config.yaml
+      - run: ragscope benchmark examples/quickstart/benchmark.yaml
+      - run: ragscope generate examples/quickstart/config.yaml
+      - name: Show the reports on the job page
+        if: always()
+        run: cat examples/quickstart/runs/*/report.md examples/quickstart/runs/*/comparison.md >> "$GITHUB_STEP_SUMMARY"

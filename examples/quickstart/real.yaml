@@ -1,0 +1,41 @@
+# The quickstart with real models. This costs money: about 12 answers and 132 judge calls per run.
+#   1. Copy .env.example to .env and set OPENAI_API_KEY to your OpenRouter key.
+#   2. ragscope run examples/quickstart/real.yaml
+#
+# For another OpenAI-compatible provider, change `base_url` and the model names.
+
+name: quickstart-real
+dataset: golden.jsonl
+
+llm:
+  provider: openai
+  base_url: https://openrouter.ai/api/v1
+  model: anthropic/claude-haiku-5.5
+embedding:
+  provider: openai
+  base_url: https://openrouter.ai/api/v1
+  model: openai/text-embedding-3-small
+
+pipeline:
+  documents: docs
+  chunker: {name: recursive, chunk_size: 500, chunk_overlap: 50}
+  retriever: {name: vector}
+  top_k: 4
+
+metrics: [faithfulness, answer_relevancy, context_precision, context_recall]
+
+# Your own checks. The judge picks one level for every answer and says why. The best level counts as 1.
+rubrics:
+  correctness:
+    question: Does the answer say the same as the reference?
+    levels:
+      0: Wrong, or it misses the point.
+      1: Partly right, or an important detail is missing.
+      2: Everything important is right, and nothing contradicts the reference.
+
+# A stronger model than the one that answers.
+judge:
+  llm:
+    provider: openai
+    base_url: https://openrouter.ai/api/v1
+    model: anthropic/claude-sonnet-5.6

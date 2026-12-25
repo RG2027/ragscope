@@ -1,0 +1,44 @@
+# Copy this file to .github/workflows/ in your own repository. A pull request then fails when a score drops.
+#
+# Before the first run:
+#   1. Add your key under Settings > Secrets and variables > Actions, as the secret OPENAI_API_KEY.
+#   2. Change CONFIG to the path of your ragscope config.
+#   3. Commit the baseline file that `ragscope baseline` wrote.
+#
+# Every run calls your models, so it costs money. GitHub does not give secrets to pull requests from forks,
+# so for those the gate stops with an error instead of passing.
+name: RAG gate
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CONFIG: evals/config.yaml
+  RUNS: evals/runs
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      # Also install what your own pipeline needs, for example: pip install -r requirements.txt
+      - run: pip install "ragscope @ git+https://github.com/RG2027/ragscope"
+      - run: ragscope run "$CONFIG"
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - run: ragscope gate "$CONFIG"
+      - name: Show the report on the job page
+        if: always()
+        run: cat "$RUNS"/*/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the run
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ragscope-run
+          path: ${{ env.RUNS }}

@@ -1,0 +1,39 @@
+name: Idea
+description: A new metric, chunker, retriever or re-ranker, or something else that is missing
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to find out or do?
+      description: Describe the problem first. There may already be a way, for example a rubric in the config.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How would you use it? A piece of config or a command helps. For a known method, add a link to its description.
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part is it about?
+      options:
+        - Metric or judge
+        - Chunker, retriever or re-ranker
+        - Dataset or question generation
+        - Report, gate or benchmark
+        - Tracing
+        - HTTP service
+        - Documentation
+        - Something else
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Do you want to build it?
+      options:
+        - label: Yes, I would like to open a pull request
