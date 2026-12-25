@@ -279,7 +279,7 @@ def test_serve_explains_problems(tmp_path, served, monkeypatch):
     monkeypatch.setitem(sys.modules, "fastapi", None)
     monkeypatch.delitem(sys.modules, "ragscope.api", raising=False)
     missing = invoke("serve", tmp_path)
-    assert missing.exit_code == 2 and "ragscope[api]" in missing.output
+    assert missing.exit_code == 2 and 'pip install -e ".[api]"' in missing.output
     assert served == []
 
 

@@ -27,7 +27,7 @@ from ragscope.diagnose import (
 )
 from ragscope.llm import Embedder, build_embedder
 from ragscope.pipeline import Search, search_depth
-from ragscope.types import Chunk, RagscopeError
+from ragscope.types import Chunk, RagscopeError, install_hint
 
 MOST = 3  # suggestions per cause
 MAX_TOP_K = 10
@@ -347,8 +347,8 @@ class _Checker:
             change.unchecked = str(error)
         except RagscopeError:
             change.unchecked = (
-                "Not checked, because this needs a local model that is not on this computer yet. Install it "
-                'with `pip install "ragscope[local]"`. The model is loaded in the first benchmark.'
+                "Not checked, because this needs a local model that is not on this computer yet. Run "
+                f"{install_hint('local')}. The model is loaded in the first benchmark."
             )
         else:
             change.check = SearchCheck(

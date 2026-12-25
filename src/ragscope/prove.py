@@ -15,7 +15,7 @@ from ragscope.diagnose import Comparison, DiagnosisResult, Suggestion, Trial, we
 from ragscope.judge import judge_name
 from ragscope.runner import ItemResult, RunRecord
 from ragscope.suggest import MOST, chunker_setting
-from ragscope.types import RagscopeError
+from ragscope.types import RagscopeError, install_hint
 
 MAX_COST = 2.0  # USD
 MAX_VARIANTS = 5
@@ -69,7 +69,7 @@ def make_plan(result: DiagnosisResult, max_cost: float = MAX_COST, most: int = M
     for suggestion in suggestions:
         run = _planned(suggestion.name, suggestion.change, configs[suggestion.name], source.record, config)
         if _needs_local_models(configs[suggestion.name]) and not has_local:
-            plan.left_out[suggestion.name] = 'this needs `pip install "ragscope[local]"`'
+            plan.left_out[suggestion.name] = f"this needs {install_hint('local')}"
         elif len(plan.runs) - bool(plan.base_again) >= most:
             plan.left_out[suggestion.name] = f"--max-variants is {most}"
         elif (plan.cost_usd or 0) + (run.cost_usd or 0) > max_cost + 1e-9:

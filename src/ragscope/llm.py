@@ -7,7 +7,7 @@ from typing import Any, Protocol
 from ragscope.config import ModelConfig
 from ragscope.fakes import FakeChat, FakeEmbedder
 from ragscope.tracing import Span, span
-from ragscope.types import RagscopeError
+from ragscope.types import RagscopeError, install_hint
 
 OPENAI_URL = "https://api.openai.com/v1"
 TIMEOUT_SECONDS = 120
@@ -39,7 +39,7 @@ def load_local(module: str, kind: str, model: str) -> Any:
     try:
         load = getattr(importlib.import_module(module), kind)
     except ImportError:
-        raise RagscopeError('Local models need an extra package: pip install "ragscope[local]"') from None
+        raise RagscopeError(f"Local models need an extra package. Run {install_hint('local')}") from None
     try:
         return load(model)
     except Exception as error:

@@ -172,7 +172,7 @@ def test_only_a_few_changes_are_tried(project):
 
 def test_changes_that_need_a_missing_package_are_left_out(project):
     plan = make_plan(diagnosed(project()))
-    assert "ragscope[local]" in plan.left_out["cross-encoder"]
+    assert 'pip install -e ".[local]"' in plan.left_out["cross-encoder"]
 
 
 def test_base_runs_again_if_the_judge_is_another_one(project):

@@ -36,7 +36,7 @@ benchmark:
     reranked:
       pipeline: {retriever: {name: bm25}, reranker: {name: embedding}, candidates: 20}
 
-    # Local models are free, but need `pip install "ragscope[local]"` and download a model on first use:
+    # Local models are free, but need `pip install -e ".[local]"` and download a model on first use:
     # local-embeddings:
     #   embedding: {provider: local, model: BAAI/bge-small-en-v1.5}
     # local-reranker:

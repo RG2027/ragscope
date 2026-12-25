@@ -132,7 +132,7 @@ pipeline: chunker, retriever, optional re-ranker, LLM.
 - **BM25 is written out here.** The formula is short, and in `rank-bm25` a word that appears in exactly half of the
   chunks gets weight 0, so those chunks look like no match. That happens easily with small document sets.
 - **Hybrid search merges ranks, not scores** (Reciprocal Rank Fusion), because the two scores have different scales.
-- **Local models are an optional extra** (`ragscope[local]`), because most users will not need them.
+- **Local models are an optional extra** (`local`), because most users will not need them.
 - **LangSmith gets a copy, after the run.** The local files are written first and stay the original. An upload problem
   is shown and saved with the run, but it is not an error. The upload stops waiting after 60 seconds, because the
   client can otherwise wait forever.

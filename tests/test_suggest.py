@@ -165,7 +165,7 @@ def test_nothing_helps(saved, fake_fastembed, monkeypatch):
 def test_a_local_model_is_never_downloaded_for_the_check(saved, no_local_models):
     folder = saved("How long does this take?", BLACK, BLACK, scores=missing(BLACK), docs=DOCS | FILLER)
     hybrid = named(only(folder), "hybrid")
-    assert hybrid.check is None and "ragscope[local]" in hybrid.unchecked
+    assert hybrid.check is None and 'pip install -e ".[local]"' in hybrid.unchecked
     # The fake embeddings only match words, so a suggestion with them would be worth nothing.
     assert hybrid.variant["embedding"] == {"provider": "local", "model": "BAAI/bge-small-en-v1.5"}
     assert "fake" in hybrid.change

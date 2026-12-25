@@ -170,9 +170,9 @@ def test_cross_encoder_reranker_uses_the_scores_of_the_model(fake_fastembed):
 def test_missing_local_package_explains_how_to_install_it(monkeypatch):
     monkeypatch.setitem(sys.modules, "fastembed", None)
     monkeypatch.setitem(sys.modules, "fastembed.rerank.cross_encoder", None)
-    with pytest.raises(RagscopeError, match=r"ragscope\[local\]"):
+    with pytest.raises(RagscopeError, match=r'pip install -e "\.\[local\]"'):
         registry.create("reranker", "cross_encoder", embedder=FakeEmbedder())
-    with pytest.raises(RagscopeError, match=r"ragscope\[local\]"):
+    with pytest.raises(RagscopeError, match=r'pip install -e "\.\[local\]"'):
         build_embedder(ModelConfig(provider="local", model="some/model"))
 
 

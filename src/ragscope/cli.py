@@ -22,7 +22,7 @@ from ragscope.prove import MAX_COST, MAX_VARIANTS, Plan, PlannedRun, make_plan, 
 from ragscope.report import trial_lines, write_reports
 from ragscope.runner import RunRecord, latest_run, load_run, run
 from ragscope.suggest import suggest, variants
-from ragscope.types import RagscopeError
+from ragscope.types import RagscopeError, install_hint
 
 app = typer.Typer(no_args_is_help=True, add_completion=False, pretty_exceptions_show_locals=False)
 
@@ -236,7 +236,7 @@ def serve_command(
 
             from ragscope.api import LOCAL_HOSTS, config_files, create_app
         except ImportError:
-            raise RagscopeError('The service needs an extra package: pip install "ragscope[api]"') from None
+            raise RagscopeError(f"The service needs an extra package. Run {install_hint('api')}") from None
         if not folder.is_dir() or not config_files(folder):
             raise RagscopeError(f"No config (.yaml or .yml) in {folder}")
     local = host in LOCAL_HOSTS

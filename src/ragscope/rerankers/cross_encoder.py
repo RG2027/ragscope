@@ -1,6 +1,6 @@
 """A small model that reads the question and a chunk together. Runs on this machine, free of charge.
 
-Needs `pip install "ragscope[local]"`. The model is downloaded on first use.
+Needs `pip install -e ".[local]"`. The model is downloaded on first use.
 """
 
 from ragscope.llm import load_local
